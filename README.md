@@ -26,11 +26,9 @@ A demo elerheto GitHub Pages-en:
 
 ## Hatter
 
-Korabbi call centeres tapasztalataim es az ott keszitett oktatoanyag alapjan
-keszult ez a demo, amely egy munkaero-kolcsonzo ugyeleti call center operatorainak
-nyujt tamogatast a napi hiváskezeles soran. A kerdesfa-alapu rendszer segit
-a gyors es pontos ugyfeltajekoztatasban.
-
+Korábbi call centeres tapasztalataim és az ott készített oktatóanyag alapján egy olyan demo projektet hoztam létre, amely a hívásfogadó munkát hatékonyan támogatja.
+A projekt célja a munkafolyamatok átláthatóbbá tétele és a mindennapi terhelés csökkentése: segíti a gyorsabb ügyintézést, mérsékli a hibalehetőségeket, valamint csökkenti a bizonytalanságot és a stresszt.
+A megoldást kezdetben szöveges formában dolgoztam ki, majd egy működő kerdesfa-alapu próbaverzióvá fejlesztettem tovább, amely valós környezetben is jól alkalmazható.
 ---
 
 *AI-asszisztalt fejlesztessel keszult (Claude, Anthropic)*
