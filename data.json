@@ -30,7 +30,7 @@
       "id": "salary",
       "name": "Munkabér",
       "icon": "💰",
-      "description": "Munkabér utalás minden hónap 10. 18:00-ig. Hétközi utalás minden hónap 20.",
+      "description": "Munkabér utalás minden hónap 10. 18:00-ig. Hóközi utalás minden hónap 20.",
       "forCallerTypes": ["employee", "former"],
       "issues": [
         {
@@ -185,19 +185,19 @@
               "noteTemplate": "Bónusz probléma: {value}"
             }
           ],
-          "answer": "Kérjük meg, hogy forduljon a műszakvezetőjéhez. Kérjen tőle egy módosított jelenléti ívet, ezt juttassa el hozzánk és újra bérszámfejtjük az új jelenléti ív alapján. Ha az egyeztetés után is kifogással él, rögzítsük a problémát.",
+          "answer": "Kérjük meg, hogy forduljon a feletteséhez. Kérjen tőle egy módosított jelenléti ívet, ezt juttassa el hozzánk és újra bérszámfejtjük az új jelenléti ív alapján. Ha az egyeztetés után is kifogással él, rögzítsük a problémát és továbbítsuk a munkaügyre.",
           "forward": "Projekt asszisztens"
         },
         {
           "id": "garnishment",
           "title": "Letiltás / Végrehajtás",
-          "answer": "1 nap alatt rögzítjük. Postán vagy emailben értesítjük a munkavállalót. Sok esetben nem veszik át, de a letiltást attól még érvényre jut. Letiltást csak akkor szüneteltetünk, ha a NAV vagy a végrehajtó hivatalosan értesít minket erről. Bármilyen változtatással, kéréssel kapcsolatban a végrehajtót keresse. A letiltás utalása 1-2 napot csúszhat (pl. gyerektartás).",
+          "answer": "1 nap alatt rögzítjük. Postán vagy emailben értesítjük a munkavállalót. Sok esetben nem veszik át, de a letiltást attól még érvényre jut. Letiltást csak akkor szüneteltetünk, ha a NAV vagy a végrehajtó hivatalosan értesíti cégünket erről. Bármilyen változtatással, kéréssel kapcsolatban a végrehajtót keresse. A letiltás utalása 1-2 napot csúszhat (pl. gyerektartás).",
           "forward": "Munkaügy"
         },
         {
           "id": "executor_issue",
           "title": "A végrehajtó problémát jelez",
-          "answer": "Felvenni az adatokat és a munkaügyre kell továbbítani az ügyet. Több napig tart az ügyintézés.",
+          "answer": "Felvenni az adatokat és a munkaügyre kell továbbítani az esetet. Több napig tarthat az ügyintézés.",
           "forward": "Munkaügy"
         },
         {
@@ -254,13 +254,13 @@
               "noteTemplate": "Kapcsolat: {value}"
             }
           ],
-          "answer": "Jövedelemmel: 5. munkanapon 14:00 után vehető át vagy kerül elküldésre. Jövedelem nélkül: 1 munkanap.\n\n⚠️ EFO-s, egyszerűsített, alkalmi foglalkoztatásban dolgozó, diák, gyakornok, nyugdíjas munkavállaló NEM kaphat munkáltatói igazolást - csak foglalkoztatási igazolást adunk ki.",
+          "answer": "Jövedelemmel: 5. munkanapon 14:00 után vehető át személyesen, vagy kerül elküldésre. Jövedelem nélkül: 1 munkanap.\n\n⚠️ EFO-s, egyszerűsített, alkalmi foglalkoztatásban dolgozó, diák, gyakornok, nyugdíjas munkavállaló NEM kaphat munkáltatói igazolást - csak foglalkoztatási igazolást.",
           "forward": "Munkaügy"
         },
         {
           "id": "travel_cost",
           "title": "Útiköltség nincs elszámolva",
-          "answer": "Minden esetben a gyár HR osztályon kell jelezni, ha valaki saját autóval szeretne bejárni. A gyár rögzíti és utána küldi el a cégünknek az irodába. Amennyiben nem vagy tévesen kapta meg ezt az összeget, a gyár HR osztályán kell jelezni. Mint mindent, ezt is a gyár által leadott adatok alapján számítunk és fizetünk ki.",
+          "answer": "Minden esetben a foglalkoztató HR osztályon kell jelezni, ha valaki saját autóval szeretne bejárni.  Amennyiben nem vagy tévesen kapta meg ezt az összeget, a HR osztályán kell jelezni.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -275,13 +275,13 @@
       "id": "sick_leave",
       "name": "Táppénz",
       "icon": "🏥",
-      "description": "Táppénz csak azokra a napokra jár, amelyekre be volt osztva. NEM jár a betegszabadság lejártát követő szabadnapra, heti pihenőnapra és munkaszüneti napra.",
+      "description": "Táppénz legfeljebb 1 évig igényelhető és minden naptári nap után jár, amíg a keresőképtelenség fennáll. Az első 15 nap betegszabadság, utána táppénznek minősül.",
       "forCallerTypes": ["employee", "former"],
       "issues": [
         {
           "id": "sick_pay_info",
           "title": "Táppénz kifizetéséről érdeklődik",
-          "answer": "A leadástól számítva 2 hetet szoktunk mondani a kifizetésre. A táppénz feldolgozása hosszabb időt vesz igénybe.\n\nHa betegszabadságon volt, akkor a következő havi bérével lesz kifizetve. (Adott évben az első 15 nap betegszabadság, a továbbiak táppénznek minősülnek).\n\nMi nem tudjuk megmondani, hogy a munkavállaló táppénzen vagy betegszabadságon volt. Kérjük a türelmét a kifizetésig.",
+          "answer": "A táppénz feldolgozása után utaljuk.\n\nHa betegszabadságon volt, akkor a következő havi bérével lesz kifizetve. (Adott évben az első 15 nap betegszabadság, a továbbiak táppénznek minősülnek).\n\nMi nem tudjuk megmondani, hogy a munkavállaló táppénzen vagy betegszabadságon volt. Kérjük a türelmét a kifizetésig.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -310,7 +310,7 @@
               "id": "sick_paper_where",
               "text": "Hol adta le?",
               "type": "select",
-              "options": ["Irodában", "Fogadóórán", "Gyárban (műszakvezetőnek)", "Postán"],
+              "options": ["Irodában", "Fogadóórán", "Foglalkoztatónál", "Postán"],
               "noteTemplate": "Leadás helye: {value}"
             },
             {
@@ -328,13 +328,13 @@
               "noteNo": "Bérjegyzéken: NEM volt táppénz utalás"
             }
           ],
-          "answer": "Ha a gyárban műszakvezetőnek/sorvezetőnek adta le, az hozzánk később érkezik meg.\nHa az irodában vagy fogadóórán, akkor kb. 2 hét vagy a következő bérével lesz kifizetve.\n\nAz évben az első 15 nap betegszabadságnak számít (hó végi bérrel utaljuk), ha ettől többet volt betegen, akkor táppénznek minősül (2 hetet szoktunk mondani).\n\n⚠️ Ha a leadás több mint 2 hete volt ÉS a fizetés is megvolt, csak akkor továbbítjuk az ügyet.",
+          "answer": "Ha a foglalkoztatónál a felettesének adta le, az hozzánk később érkezik meg.\nHa az irodában vagy fogadóórán, akkor hóközi utalással vagy a következő bérével lesz kifizetve.\n\nAz évben az első 15 nap betegszabadságnak számít (hó végi bérrel utaljuk), ha ettől többet volt betegen, akkor táppénznek minősül (feldolgozás után utaljuk).\n\n⚠️ Ha a leadás több mint 2 hete volt ÉS a fizetés is megvolt, akkor továbbítani kell az esetet!",
           "forward": "Projekt asszisztens"
         },
         {
           "id": "sick_deadline",
           "title": "Leadási határidő és kifizetés",
-          "answer": "Megkérjük, hogy minél hamarabb adja le, legkésőbb a hónap végéig. A leadástól számítva 2 hetet szoktunk mondani, de legkésőbb a következő havi fizetéskor utaljuk.",
+          "answer": "Megkérjük, hogy minél hamarabb adja le, legkésőbb a hónap végéig. A leadástól számítva a következő aktuális utaláskor kerül kifizetésre.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -352,7 +352,7 @@
         {
           "id": "sick_general",
           "title": "Táppénz általános információ",
-          "answer": "Csak az eredeti táppénzes papírt fogadjuk el!\nLeadható: gyárban kihelyezett ládába, fogadóórán, az irodánkban, vagy postai úton ajánlva.\n\n━━━━ Meddig jár? ━━━━\nAz igazolt keresőképtelenség idejéig, de legfeljebb 1 évig (ha van előtte 1 éves folyamatos munkaviszony).\n\n━━━━ Hány százalék? ━━━━\n• Betegszabadság (első 15 nap): távolléti díj 70%-a\n• Táppénz: napi átlagkereset 50-60%-a (kódtól függően 100% is lehet)\n\n━━━━ Táppénz kódok ━━━━\n1-es (üzemi baleset): 100%\n2-es (foglalkozási betegség): munkáltatót terhelheti\n3-as (közúti baleset): van betegszabadság, utána táppénz\n4-es (egyéb baleset): van betegszabadság, utána táppénz\n5-ös (beteg gyermek ápolása): nincs betegszabadság, táppénz\n6-os (szülés): nincs betegszabadság, táppénz\n7-es (karantén): nincs betegszabadság, táppénz\n8-as (egyéb betegség): van betegszabadság, utána táppénz\n9-es (veszélyeztetett terhesség): nincs betegszabadság, táppénz\n\n⚠️ A táppénz összege bruttó érték, 15% SZJA vonatkozik rá!",
+          "answer": "Csak az eredeti táppénzes papírt fogadjuk el!\nLeadható: a foglalkoztatónak, fogadóórán, az irodánkban, vagy postai úton ajánlva.\n\n━━━━ Meddig jár? ━━━━\nAz igazolt keresőképtelenség idejéig, de legfeljebb 1 évig (ha van előtte 1 éves folyamatos munkaviszony).\n\n━━━━ Hány százalék? ━━━━\n• Betegszabadság (első 15 nap): távolléti díj 70%-a\n• Táppénz: napi átlagkereset 50-60%-a (kódtól függően 100% is lehet)\n\n━━━━ Táppénz kódok ━━━━\n1-es (üzemi baleset): 100%\n2-es (foglalkozási betegség): munkáltatót terhelheti\n3-as (közúti baleset): van betegszabadság, utána táppénz\n4-es (egyéb baleset): van betegszabadság, utána táppénz\n5-ös (beteg gyermek ápolása): nincs betegszabadság, táppénz\n6-os (szülés): nincs betegszabadság, táppénz\n7-es (karantén): nincs betegszabadság, táppénz\n8-as (egyéb betegség): van betegszabadság, utána táppénz\n9-es (veszélyeztetett terhesség): nincs betegszabadság, táppénz\n\n⚠️ A táppénz összege bruttó érték, 15% SZJA vonatkozik rá!",
           "forward": "Projekt asszisztens"
         }
       ]
@@ -366,13 +366,13 @@
         {
           "id": "settlement_process",
           "title": "Leszámolás menete",
-          "answer": "1️⃣ Fáradjon be az irodánkba\n2️⃣ Kap egy kilépőlapot, amellyel beengedik az üzembe\n3️⃣ Adja le a felvett eszközöket (belépő kártya, öltöző kulcsa, munkaruha stb.) - amit nem ad le, levonják a béréből\n4️⃣ Kap egy jelenléti ívet - nézze át, ez alapján készül a leszámolási bér\n5️⃣ A dokumentumokat hozza vissza az irodába\n6️⃣ Aláírja a munkaviszony megszüntető nyilatkozatot\n\n➡️ Ettől a dátumtól az 5. munkanapon: utalás + postázzuk a papírokat ajánlva\n\nA munkaviszony megszüntetővel igazolja, hogy a leszámolása folyamatban van (pl. munkanélküli segélyhez).",
+          "answer": "1️⃣ Fáradjon be az irodánkba\n2️⃣ Kap egy kilépőlapot, amellyel beengedik az üzembe\n3️⃣ Adja le a felvett eszközöket (belépő kártya, öltöző kulcsa, munkaruha stb.) - amit nem ad le, levonják a béréből\n4️⃣ Kap egy jelenléti ívet - nézze át, ez alapján készül a leszámolási bér\n5️⃣ A dokumentumokat hozza vissza az irodába\n6️⃣ Aláírja a munkaviszony megszüntető nyilatkozatot\n\n➡️ Ettől a dátumtól az 5. munkanapon: utalás + postázzuk a leszámolási papírokat ajánlva\n\nA munkaviszony megszüntetővel igazolja, hogy a leszámolása folyamatban van (pl. másik cégnél, vagy munkanélküli segélyhez).",
           "forward": "Projekt asszisztens"
         },
         {
           "id": "email_resignation",
           "title": "Felmondás emailben vagy postán",
-          "answer": "Ha nem tud bejönni, felmondhat emailben vagy levélben is.\n\n✍️ Kézzel írott felmondás tartalma:\n• \"Felmondás!\"\n• Név, születési hely és idő, adószám\n• \"A mai napon szeretnék felmondani a [Cégnév]-nél.\"\n• Dátum, aláírás, levelezési cím\n\n📧 Emailen: fényképezze le és csatolja mellékletként\n📮 Postán: ajánlva küldje\n\n⚠️ Amit felvett (munkaruha, belépő kártya, kulcs stb.) le lesz vonva a béréből! Ha később leadja, visszautaljuk.",
+          "answer": "Ha nem tud bejönni, felmondhat emailben vagy levélben is.\n\n✍️ Kézzel írott felmondás tartalma:\n• \"Felmondás!\"\n• Név, születési hely és idő, adószám\n• \"A mai napon szeretnék felmondani a [Cégnév]-nél.\"\n• Dátum, aláírás, levelezési cím\n\n📧 Emailen: fényképezze le és csatolja mellékletként\n📮 Postán: ajánlva küldje\n\n⚠️ Amit felvett (munkaruha, belépő kártya, kulcs stb.) le lesz vonva a béréből! Ha később leadja, visszautaljuk az árát.",
           "action": "Lezárás"
         },
         {
@@ -406,7 +406,7 @@
         {
           "id": "card_not_working",
           "title": "Nem engedi be a belépő kártyája",
-          "answer": "Le van mondva a munkája. Nem tudtuk eddig értesíteni, vagy a gyár nem küldte még át az információt az irodánknak.\n\nMegkérjük fáradjon be az irodánkba leszámolni.",
+          "answer": "Felmondtak neki. Sajnos nem tudtuk eddig értesíteni, vagy a foglalkoztató nem küldte még át az információt az irodánknak.\n\nMegkérjük fáradjon be az irodánkba leszámolni.",
           "action": "Lezárás - Leszámolás szükséges"
         },
         {
@@ -465,7 +465,7 @@
             },
             {
               "id": "settle_items_returned",
-              "text": "Leadta a gyárban a felvett dolgokat?",
+              "text": "Leadta a foglalkoztató cégnél a felvett dolgokat?",
               "type": "yesno",
               "noteYes": "Felvett dolgok leadva: Igen",
               "noteNo": "Felvett dolgok leadva: NEM"
@@ -477,7 +477,7 @@
               "noteTemplate": "Munkaviszony megszüntető aláírva: {value}"
             }
           ],
-          "answer": "Ettől a naptól számítva az 5. munkanap este 6 óráig kell a leszámolási bérnek megérkeznie.\n\n⚠️ Volt-e táppénzen? A táppénzes papírt mikor és hol adta le? Ha a leszámolással egyszerre az irodában, akkor az néhány nap késéssel lesz elszámolva (Budapesten számfejtik, 5 napos határidőbe ritkán fér bele).\n\nKérjük az ügyfél türelmét, néhány nap múlva valószínűleg meg fogja kapni.",
+          "answer": "Ettől a naptól számítva az 5. munkanap 18:00-ig kell a leszámolási bérnek megérkeznie.\n\n⚠️ Volt-e táppénzen? A táppénzes papírt mikor és hol adta le? Ha a leszámolással egyszerre az irodában, akkor az néhány nap késéssel lesz elszámolva.\n\nKérjük az ügyfél türelmét, néhány nap múlva valószínűleg meg fogja kapni.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -522,7 +522,7 @@
             },
             {
               "id": "papers_items_returned",
-              "text": "Leadta a gyárban a felvett dolgokat?",
+              "text": "Leadta a foglalkoztatónál a felvett dolgokat?",
               "type": "yesno",
               "noteYes": "Felvett dolgok leadva: Igen",
               "noteNo": "Felvett dolgok leadva: NEM"
@@ -541,7 +541,7 @@
               "noteTemplate": "Postázási cím: {value}"
             }
           ],
-          "answer": "Ettől a naptól számítva az 5. munkanap adjuk postára ajánlva. A postás fogja vinni, alá kell majd írnia.\n\nLehetséges hiba: rossz postázási cím. Sok esetben nem veszik át, így idővel visszakerül hozzánk.",
+          "answer": "Ettől a naptól számítva az 5. munkanap adjuk postára ajánlva. \n\nLehetséges hiba: rossz postázási cím. Sok esetben nem veszik át, így idővel visszakerül hozzánk.",
           "forward": "Munkaügy"
         },
         {
@@ -586,14 +586,14 @@
         },
         {
           "id": "factory_takeover",
-          "title": "Átveszi a gyár",
-          "answer": "Nem szükséges bejönni leszámolni. Amikor a gyárban aláírja a szerződést, akkor aláíratják vele a kilépő papírt is. Ennek dátumától számítva az 5. munkanapon utaljuk a bérét.",
+          "title": "Átveszi a foglalkoztató cég.",
+          "answer": "Nem szükséges bejönni leszámolni. Amikor a foglalkoztató cég aláírja a szerződést, akkor aláíratják vele a kilépő papírt is. Ennek dátumától számítva az 5. munkanapon utaljuk a bérét.",
           "forward": "Projekt asszisztens"
         },
         {
           "id": "cafeteria_after_settlement",
           "title": "Cafetéria ha leszámolt",
-          "answer": "1 hónapban csak egyszer utalunk cafetériát. Minden hónapban a fizetéssel együtt (10-én). Ha hó közben számolt le, akkor is.\n\nMegkérjük várjon türelemmel a következő havi utalásig (1-2 nap eltérés lehet a Bank rendszerén).\n\nHa nem lekérdezhető a számlaszám vagy nem nyilatkozott korábban, vagy ő úgy kérte: készpénz megváltás történik. Ebből viszont adót vonnak le.",
+          "answer": "1 hónapban csak egyszer utalunk cafetériát. Minden hónapban a fizetéssel együtt (10-én). Ha hó közben számolt le, akkor is.\n\nMegkérjük várjon türelemmel a következő havi utalásig.\n\nHa nem lekérdezhető a számlaszám vagy nem nyilatkozott korábban, vagy ő úgy kérte: készpénz megváltás történik. Ebből viszont adót vonnak le.",
           "action": "Lezárás"
         }
       ]
@@ -607,7 +607,7 @@
         {
           "id": "leave_calculation",
           "title": "Szabadság számítása",
-          "answer": "Alapszabadság: 20 nap + 25 éves kortól 3 évente +1 munkanap\n\n━━━━ Extra szabadnapok ━━━━\n• 1 gyermek után: +2 munkanap\n• 2 gyermek után: +4 munkanap\n• 3 vagy több gyermek után: +7 munkanap\n• Fogyatékkal élő gyermek után: +2 munkanap\n• MMK-s (40% egészségkárosodás): +5 munkanap\n\nMaximum 30 nap lehet, ebből 7 nappal a munkavállaló rendelkezhet.\n\n⚠️ Próbaidő alatt nem jár szabadság!",
+          "answer": "Alapszabadság: 20 nap/év + 25 éves kortól és utána 3 évente +1 munkanap\n\n━━━━ Extra szabadnapok ━━━━\n• 1 gyermek után: +2 munkanap\n• 2 gyermek után: +4 munkanap\n• 3 vagy több gyermek után: +7 munkanap\n• Fogyatékkal élő gyermek után: +2 munkanap\n• MMK-s (50% egészségkárosodás): +5 munkanap\n\nMaximum 30 nap lehet, ebből 7 nappal a munkavállaló rendelkezhet.\n\n⚠️ Próbaidő alatt nem jár szabadság!",
           "forward": "Projekt asszisztens"
         },
         {
@@ -619,7 +619,7 @@
         {
           "id": "paternity_leave",
           "title": "Apasági szabadság",
-          "answer": "Feltétel: a gyermek a nevén legyen, születésétől számítva 2 hónapon belül vehető igénybe.\n\nIdőtartam: 10 nap - az első 5 napra 100%-os távolléti díj jár.\n\nA műszakvezetővel kell egyeztetni, hogy melyik napon veszi igénybe. Nyomtatványt kell kitölteni.\n\nSzükséges dokumentumok:\n• Gyermek születési anyakönyvi kivonata\n• TAJ + lakcímkártya másolata\n\nLeadás: irodában",
+          "answer": "Feltétel: a gyermek a nevén legyen, születésétől számítva 2 hónapon belül vehető igénybe.\n\nIdőtartam: 10 nap - az első 5 napra 100%-os a második 5 napra 40%-os távolléti díj jár.\n\nA felettessel kell egyeztetni, hogy melyik napon veszi igénybe. Nyomtatványt kell kitölteni.\n\nSzükséges dokumentumok:\n• Gyermek születési anyakönyvi kivonata\n• TAJ + lakcímkártya másolata\n\nLeadás: irodában",
           "forward": "Projekt asszisztens"
         },
         {
@@ -631,7 +631,7 @@
         {
           "id": "unpaid_leave",
           "title": "Fizetetlen szabadság",
-          "answer": "Van rá lehetőség. A gyárban kell először igényelni és engedélyeztetni, majd mi vagyunk az utolsó jóváhagyók.",
+          "answer": "Van rá lehetőség. A foglalkoztatónál kell először igényelni és engedélyeztetni, majd mi vagyunk az utolsó jóváhagyók.",
           "forward": "Projekt asszisztens"
         }
       ]
@@ -646,7 +646,7 @@
         {
           "id": "cafeteria_general",
           "title": "Cafetéria általános információ",
-          "answer": "A megkötéshez szükséges: név, szül.idő, anyja neve.\nKeretszerződés leadása: irodában, fogadóórán, emailen vagy postán.\n\nUtalás: fizetéssel egyidejűleg minden hónap 10-én (2-3 napot késhet a Bank rendszerén). 1 hónapban csak egyszer van kifizetés, időarányosan.\n\n━━━━ Akinek NINCS szerződése ━━━━\nMeghatalmazással nyitunk a Bankban. A dolgozónak nem kell leadnia külön a számlaszámot, mert nyitás után a bank egyből közli velünk. Később már csak a Bankból megkapott példányt kell átvennie tőlünk.\n\n━━━━ Akinek VAN szerződése ━━━━\nLe tudjuk kérdezni a Banktól. Viszont ha bármilyen fennakadás van (pl. dupla számlaszám/kártya, névelírás/aláíratlan szerződés), neki kell orvosolni a problémát.",
+          "answer": "A megkötéshez szükséges: név, szül.idő, anyja neve.\nKeretszerződés leadása: irodában, fogadóórán, emailen vagy postán.\n\nUtalás: fizetéssel egyidejűleg minden hónap 10-én. 1 hónapban csak egyszer van kifizetés, időarányosan.\n\n━━━━ Akinek NINCS szerződése ━━━━\nMeghatalmazással nyitunk a Bankban. A dolgozónak nem kell leadnia külön a számlaszámot, mert nyitás után a bank egyből közli velünk. Később már csak a Bankból megkapott példányt kell átvennie tőlünk.\n\n━━━━ Akinek VAN szerződése ━━━━\nLe tudjuk kérdezni a Banktól. Viszont ha bármilyen fennakadás van (pl. dupla számlaszám/kártya, névelírás/aláíratlan szerződés), neki kell orvosolni a problémát.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -677,7 +677,7 @@
             },
             {
               "id": "contract_info",
-              "text": "⚠️ Tájékoztassa az ügyfelet: a bankszámlához hasonlóan küldje el vagy adja le a keretszerződést!",
+              "text": "⚠️ Tájékoztassa az ügyfelet: Postai úton ajánlva küldje el vagy adja le a keretszerződést!",
               "type": "info",
               "showIf": "contract_submitted=no"
             }
@@ -691,7 +691,7 @@
       "id": "family_benefits",
       "name": "Családi kedvezmények",
       "icon": "👨‍👩‍👧‍👦",
-      "description": "Ez az oldal frissítésre szorul a 2026-os jogszabályoknak megfelelően",
+      "description": "Az adóelőleg-nyilatkozatot január elejétől lehet benyújtani, amelyet elektronikusan az Online Nyomtatványkitöltő Alkalmazásban (ONYA) vagy papíralapúan a munkáltatónál lehet leadni. ",
       "forCallerTypes": ["employee"],
       "issues": [
         {
@@ -703,7 +703,7 @@
         {
           "id": "family_tax_credit",
           "title": "Családi adókedvezmény",
-          "answer": "━━━━ Összegek ━━━━\n• 1 gyerek: 66.670 Ft 15%-a = 10.000 Ft\n• 2 gyerek: 133.330 Ft 15%-a = 20.000 Ft/gyermek\n• 3+ gyerek: 220.000 Ft 15%-a = 33.000 Ft/gyermek\n\n━━━━ Kik vehetik igénybe? ━━━━\n• Aki családi pótlékra jogosult\n• Várandós nő (orvosi igazolás kell) a terhesség 91. napjától és vele közös háztartásban élő házastárs\n• Házastárs (ha különböző a nevük, házassági anyakönyvi kivonat kell)\n• Élettárs, akik vér szerinti szülők\n• Elvált szülők is, ha közösen nevelik felváltva a gyermeküket\n\n━━━━ Szükséges dokumentumok ━━━━\n• Saját és gyermek adókártya, TAJ kártya\n• Családi adókedvezmény nyilatkozat kitöltése\n\n━━━━ Meddig jár? ━━━━\n• A gyermek 16 éves koráig\n• Meghosszabbodik, ha a gyermek nappali tagozaton köznevelési intézménybe jár\n• Az érettségi megszerzésével megszűnik (egyetemi hallgató után nem jár!)",
+          "answer": "━━━━ Összegek ━━━━\n• 1 gyerek = 20 000 Ft\n• 2 gyerek = 40 000 Ft/gyermek\n• 3+ gyerek = 66.000 Ft/gyermek\n\n━━━━ Kik vehetik igénybe? ━━━━\n• Aki családi pótlékra jogosult\n• Várandós nő (orvosi igazolás kell) a terhesség 91. napjától és vele közös háztartásban élő házastárs\n• Házastárs (ha különböző a nevük, házassági anyakönyvi kivonat kell)\n• Élettárs, akik vér szerinti szülők\n• Elvált szülők is, ha közösen nevelik felváltva a gyermeküket\n\n━━━━ Szükséges dokumentumok ━━━━\n• Saját és gyermek adókártya, TAJ kártya\n• Családi adókedvezmény nyilatkozat kitöltése\n\n━━━━ Meddig jár? ━━━━\n• A gyermek 16 éves koráig\n• Meghosszabbodik, ha a gyermek nappali tagozaton köznevelési intézménybe jár\n• Az érettségi megszerzésével megszűnik (egyetemi hallgató után nem jár!)",
           "forward": "Munkaügy"
         },
         {
@@ -733,13 +733,19 @@
         {
           "id": "young_mother",
           "title": "30 év alatti anyák kedvezménye",
-          "answer": "Az az anya veheti igénybe, aki 25. életévét betöltötte, de nincs még 30 éves.\n\nIgényelni kell!",
+          "answer": "Teljes szja- mentesség.\n\nIgényelni kell!",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "under_40_mother",
+          "title": "40 év alatti 2 gyermekes anyák kedvezménye",
+          "answer": "Teljes szja- mentesség.\n\nIgényelni kell!",
           "forward": "Projekt asszisztens"
         },
         {
           "id": "first_marriage",
           "title": "Első házasok kedvezménye",
-          "answer": "Szükséges: házassági anyakönyvi kivonat és nyilatkozat kitöltése.\n\nÖsszeg: együtt bruttó 33.335 Ft, azaz nettó 5.000 Ft adókedvezmény\nA házasságkötéstől számított 24 hónapig jár.\n\n✅ Akkor is jár, ha az egyik fél már volt házas!",
+          "answer": "Szükséges: házassági anyakönyvi kivonat és nyilatkozat kitöltése.\n\nÖsszeg: együtt bruttó 33.335 Ft, azaz nettó 5.000 Ft adókedvezmény\nA házasságkötéstől számított 24 hónapig jár.\n\n✅ Akkor jár, ha legalább az egyik fél első házasságot köt.",
           "forward": "Projekt asszisztens"
         }
       ]
@@ -790,7 +796,7 @@
             },
             {
               "id": "recruit_shifts",
-              "text": "Több műszakot tud vállalni?",
+              "text": "Hány műszakot tud vállalni?",
               "type": "yesno",
               "noteYes": "Több műszakot vállal: Igen",
               "noteNo": "Több műszakot vállal: Nem"
@@ -810,11 +816,11 @@
               "noteTemplate": "Tapasztalat: {value}"
             },
             {
-              "id": "recruit_factory_exp",
-              "text": "Gyártásban mennyi tapasztalata van?",
+              "id": "recruit_work_exp",
+              "text": "Hány év tapasztalata van?",
               "type": "text",
               "placeholder": "Pl. 2 év",
-              "noteTemplate": "Gyártási tapasztalat: {value}"
+              "noteTemplate": "Munkatapasztalat: {value}"
             },
             {
               "id": "recruit_phone",
@@ -824,7 +830,7 @@
               "noteTemplate": "Telefon: {value}"
             }
           ],
-          "answer": "Adatkezelési nyilatkozat felolvasása, ha nincs elfogadva a rendszerben vagy többen jelentkeznek.",
+          "answer": "Adatkezelési nyilatkozat felolvasása, ha nincs elfogadva a rendszerben.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -1005,7 +1011,7 @@
               "noteNo": "Egyedül utazna: Nem"
             }
           ],
-          "answer": "Jellemzően németországi, ausztriai munkák. Adatkezelési nyilatkozat felolvasása.",
+          "answer": "Adatkezelési nyilatkozat felolvasása.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -1347,7 +1353,7 @@
               "noteTemplate": "Munkavállaló típusa: {value}"
             }
           ],
-          "answer": "⚠️ SENKINEK NEM ADUNK KI INFORMÁCIÓT MUNKAVÁLLALÓNKRÓL!\n\nA rendszerben tudom rögzíteni a megkeresését és továbbítom a központ felé. Nincs lehetőségem kapcsolni vagy elérhetőséget megadni.\n\nHa semmilyen információt nem ad meg: kérjük meg, hogy vegye fel hivatalosan a kapcsolatot cégünkkel az ugyfelszolgalat@ceg.hu címen, vagy postai úton.",
+          "answer": "⚠️ SENKINEK NEM ADUNK KI INFORMÁCIÓT MUNKAVÁLLALÓNKRÓL!\n\nA rendszerben tudom rögzíteni a megkeresését és továbbítom a központ felé. Nincs lehetőségem kapcsolni vagy elérhetőséget megadni.\n\nHa semmilyen információt nem ad meg: kérjük meg, hogy vegye fel hivatalosan a kapcsolatot cégünkkel e-mailen, vagy postai úton.",
           "forward": "Projekt asszisztens"
         },
         {
@@ -1440,7 +1446,7 @@
         {
           "id": "document_submission",
           "title": "Dokumentumok leadási módjai",
-          "answer": "1️⃣ Az irodában\n2️⃣ Az iroda előtt kihelyezett postaládába: borítékba tegye bele, írja rá: név, cím, adószám, törzsszám, TAJ szám, melyik csarnokban dolgozik\n3️⃣ Postai úton: ajánlva adja fel, hogy nyomon lehessen követni\n4️⃣ Fogadóórán\n5️⃣ E-mailen keresztül",
+          "answer": "1️⃣ Az irodában\n2️⃣ Az iroda előtt kihelyezett postaládába: borítékba tegye bele, írja rá: név, cím, adószám, törzsszám, TAJ szám, hol dolgozik\n3️⃣ Postai úton: ajánlva adja fel, hogy nyomon lehessen követni\n4️⃣ Fogadóórán\n5️⃣ E-mailen keresztül",
           "action": "Tájékoztatás"
         },
         {
@@ -1575,7 +1581,7 @@
         {
           "id": "medical_referral",
           "title": "Beutaló kérése orvoshoz",
-          "answer": "A gyárban kifüggesztett üzemorvosi elérhetőségen kell időpontot kérni.\n\nBeutaló nélkül lehet menni! Minden hónap elején átküldjük az üzemorvoshoz a beutalókat.\n\n(Nem a mi üzemorvosunkhoz kell mennie)",
+          "answer": "A hirdető falon kifüggesztett üzemorvosi elérhetőségen kell időpontot kérni.",
           "forward": "Projekt asszisztens"
         }
       ]
@@ -1597,7 +1603,7 @@
     },
     "callback": {
       "label": "Visszahívás",
-      "text": "Rögzítettem az ügyet és továbbítottam a kollégáknak. Amint van információ, visszakeressük Önt a megadott telefonszámon."
+      "text": "Rögzítettem az ügyet és továbbítottam a kollégáknak. Amint van információ, visszahívjuk Önt a megadott telefonszámon."
     },
     "closing": {
       "label": "Elköszönés",
