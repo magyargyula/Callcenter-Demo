@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callcenter Asszisztens</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- LEFT SIDEBAR: Caller Identification -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Ügyfél azonosítás</h2>
+        <button type="button" id="toggleSidebar" class="toggle-btn" title="Összecsukás">◀</button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Quick Scripts -->
+        <div class="quick-scripts">
+          <p class="greeting-text" id="greetingText"></p>
+          <div id="scriptButtons" class="script-buttons"></div>
+        </div>
+
+        <!-- Caller Data Form -->
+        <div class="form-section">
+          <label>Név</label>
+          <input type="text" id="callerName" placeholder="Ügyfél neve" />
+        </div>
+
+        <div class="form-section">
+          <label>Telefonszám</label>
+          <div class="phone-group">
+            <select id="phoneCountry"></select>
+            <select id="phoneArea"></select>
+            <input type="text" id="callerPhone" placeholder="1234567" maxlength="7" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label>Hívó típusa</label>
+          <select id="callerTypeSelect"></select>
+        </div>
+
+        <div class="form-section">
+          <label>GDPR</label>
+          <select id="gdprSelect">
+            <option value="">Válassz</option>
+            <option value="Korábban elfogadta">Korábban elfogadta</option>
+            <option value="Elfogadja">Elfogadja</option>
+            <option value="Elutasítja">Elutasítja</option>
+          </select>
+          <p id="gdprNotice" class="gdpr-notice hidden">⚠️ Adatkezelés elutasítva - hívás befejezése</p>
+        </div>
+
+        <details class="extra-data-details">
+          <summary>További adatok</summary>
+          <div class="extra-data-content">
+            <div class="form-section">
+              <label>Születési dátum</label>
+              <input type="date" id="callerBirth" />
+            </div>
+
+            <div class="form-section">
+              <label>Anyja neve</label>
+              <input type="text" id="callerMother" placeholder="Anyja neve" />
+            </div>
+
+            <div class="form-section">
+              <label>E-mail</label>
+              <input type="email" id="callerEmail" placeholder="email@example.com" />
+              <span id="emailError" class="error-text hidden">Érvénytelen email</span>
+            </div>
+
+            <div class="form-section">
+              <label>Adószám</label>
+              <input type="text" id="callerTaxId" placeholder="XXXXXXXXXX" maxlength="10" inputmode="numeric" />
+            </div>
+
+            <div class="form-section">
+              <label>TAJ szám</label>
+              <input type="text" id="callerTajId" placeholder="XXX-XXX-XXX" maxlength="11" inputmode="numeric" />
+            </div>
+
+            <div class="form-section">
+              <label>Törzsszám</label>
+              <input type="text" id="callerTorzsId" placeholder="Törzsszám" />
+            </div>
+
+            <div class="form-section">
+              <label>Bankszámlaszám</label>
+              <input type="text" id="callerBankAccount" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX" maxlength="26" inputmode="numeric" />
+              <span id="bankAccountHint" class="field-hint hidden">16 számjegy → utolsó 8 automatikusan 00000000</span>
+            </div>
+
+            <div class="form-section">
+              <label>Lakcím</label>
+              <div class="address-group">
+                <input type="text" id="callerZip" placeholder="Irsz." maxlength="4" inputmode="numeric" class="zip-input" />
+                <input type="text" id="callerAddress" placeholder="Város, utca, házszám" class="address-input" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label>Telephely</label>
+              <select id="siteSelect"></select>
+            </div>
+
+            <div class="form-section">
+              <label>Cég</label>
+              <select id="companySelect"></select>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" id="callerConfirmBtn" class="btn-caller-confirm">Adatok rögzítése</button>
+        <button type="button" id="callerEditBtn" class="btn-caller-edit hidden">Módosítás</button>
+      </div>
+    </aside>
+
+    <!-- MAIN: Problem Resolution Flow -->
+    <main class="main-content">
+      <header class="main-header">
+        <h1 id="mainTitle">Mi a probléma?</h1>
+        <span id="statusPill" class="status-pill">Nyitott</span>
+      </header>
+
+      <!-- Complaint Selection -->
+      <section id="complaintSelection" class="complaint-selection">
+        <p class="section-hint">Válaszd ki, mi az ügyfél panasza:</p>
+        <div id="complaintButtons" class="complaint-buttons"></div>
+        <button type="button" id="otherIssueBtn" class="other-issue-btn">Egyéb kérdés / Tudásbázis →</button>
+      </section>
+
+      <!-- Decision Tree Flow -->
+      <section id="flowSection" class="flow-section hidden">
+        <div class="flow-header">
+          <button type="button" id="backBtn" class="back-btn">← Vissza</button>
+          <h2 id="currentComplaint" class="current-complaint"></h2>
+        </div>
+
+        <!-- Flow History -->
+        <div id="flowHistory" class="flow-history"></div>
+
+        <!-- Current Question -->
+        <div id="currentQuestion" class="current-question">
+          <p class="question-text" id="questionText"></p>
+          <div id="questionOptions" class="question-options"></div>
+          <div id="questionInput" class="question-input hidden">
+            <input type="text" id="inputAnswer" placeholder="" />
+            <button type="button" id="inputSubmit">Tovább</button>
+          </div>
+          <div id="infoBox" class="info-box hidden"></div>
+          <button type="button" id="infoNextBtn" class="info-next-btn hidden">Tovább</button>
+        </div>
+
+        <!-- Final Answer -->
+        <div id="finalAnswer" class="final-answer hidden">
+          <div class="answer-box">
+            <h3>Válasz / Tájékoztatás:</h3>
+            <p id="answerText"></p>
+          </div>
+          <div id="actionBox" class="action-box hidden">
+            <span class="action-label">✅ Teendő:</span>
+            <span id="actionText"></span>
+          </div>
+          <div id="forwardBox" class="forward-box hidden">
+            <span class="forward-label">📤 Ajánlott továbbítás:</span>
+            <span id="forwardText"></span>
+          </div>
+          <div id="informedCheckArea" class="informed-check-area">
+            <label class="informed-check-label">
+              <input type="checkbox" id="informedCheck" class="informed-checkbox" />
+              <span id="informedCheckText">Tájékoztattam az ügyfelet</span>
+            </label>
+          </div>
+          <div class="final-actions">
+            <button type="button" id="nextIssueBtn" class="btn-primary">Következő ügy</button>
+            <button type="button" id="copyAnswerBtn" class="btn-secondary">Jegyzet másolása</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Knowledge Base (for "Other" issues) -->
+      <section id="knowledgeBase" class="knowledge-base hidden">
+        <div class="flow-header">
+          <button type="button" id="kbBackBtn" class="back-btn">← Vissza</button>
+          <h2 id="kbTitle">Tudásbázis</h2>
+        </div>
+        <p class="section-hint" id="kbHint">Válassz kategóriát a tudásbázis böngészéséhez:</p>
+        <div id="kbCategoryButtons" class="kb-category-buttons"></div>
+        <div id="kbCategoryOverview" class="kb-category-overview hidden"></div>
+      </section>
+    </main>
+
+    <!-- RIGHT PANEL: Case Notes -->
+    <aside class="notes-panel">
+      <div class="notes-header">
+        <h2>Eset jegyzet</h2>
+        <span id="caseId" class="case-id"></span>
+      </div>
+
+      <!-- Auto-built notes from flow -->
+      <div class="notes-content">
+        <div class="notes-auto" id="notesAuto">
+          <p class="notes-placeholder">A kérdések megválaszolásával automatikusan épül a jegyzet...</p>
+        </div>
+
+        <div class="notes-manual">
+          <label>Megjegyzés</label>
+          <textarea id="manualNote" placeholder="Egyéb megjegyzések..."></textarea>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="notes-actions">
+        <button type="button" id="closeBtn" class="btn-close">Hívás lezárása</button>
+        <button type="button" id="forwardBtn" class="btn-forward">Továbbítás</button>
+        <div class="notes-actions-secondary">
+          <button type="button" id="copyNotesBtn" class="btn-icon" title="Jegyzet másolása">📋</button>
+          <button type="button" id="historyBtn" class="btn-icon" title="Előzmények">📁</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Forward Modal -->
+  <div id="forwardModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-overlay" data-close="forward"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Továbbítás</h3>
+        <button type="button" class="modal-close" data-close="forward">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="forward-summary">
+          <p><strong>Ügyfél:</strong> <span id="forwardName">-</span></p>
+        </div>
+        <!-- Single issue forward (default) -->
+        <div id="forwardSingle">
+          <p><strong>Probléma:</strong> <span id="forwardProblem">-</span></p>
+          <label>Továbbítás ide:</label>
+          <select id="forwardSelect"></select>
+        </div>
+        <!-- Multi-issue forward -->
+        <div id="forwardMulti" class="hidden">
+          <div id="forwardIssueList" class="forward-issue-list"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="forwardConfirmBtn" class="btn-primary">Továbbítás</button>
+        <button type="button" class="btn-ghost" data-close="forward">Mégse</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="historyModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-overlay" data-close="history"></div>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3>Mentett esetek</h3>
+        <button type="button" class="modal-close" data-close="history">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="historyList" class="history-list"></div>
+        <p id="historyEmpty" class="history-empty hidden">Nincs mentett eset.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="exportJSONBtn" class="btn-secondary">Export JSON</button>
+        <button type="button" id="exportCSVBtn" class="btn-secondary">Export CSV</button>
+        <button type="button" id="clearHistoryBtn" class="btn-ghost">Törlés</button>
+        <button type="button" class="btn-ghost" data-close="history">Bezárás</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Modal -->
+  <div id="scriptModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-overlay" data-close="script"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="scriptModalTitle">Szkript</h3>
+        <button type="button" class="modal-close" data-close="script">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="scriptModalText" class="script-modal-text"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="scriptModalCopy" class="btn-primary">Szöveg másolása</button>
+        <button type="button" class="btn-ghost" data-close="script">Bezárás</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1607 @@
+{
+  "version": "2.0.0",
+  "generatedAt": "2026-02-05",
+  "greeting": "Jó napot kívánok! [Név] vagyok, az [XY Kft.]-től. Miben segíthetek?",
+
+  "callerTypes": [
+    { "id": "employee", "name": "Dolgozó" },
+    { "id": "former", "name": "Volt dolgozó (leszámolt)" },
+    { "id": "jobseeker", "name": "Álláskereső" },
+    { "id": "partner", "name": "Céges partner" },
+    { "id": "other", "name": "Egyéb / harmadik fél" }
+  ],
+
+  "forwardOptions": [
+    { "id": "project", "name": "Projekt asszisztens" },
+    { "id": "hr", "name": "Munkaügy" },
+    { "id": "supervisor", "name": "Közvetlen felettes" },
+    { "id": "central", "name": "Központi ügyfélszolgálat" }
+  ],
+
+  "sites": [
+    { "id": "site1", "name": "Telephely1" },
+    { "id": "site2", "name": "Telephely2" },
+    { "id": "site3", "name": "Telephely3" },
+    { "id": "other", "name": "Egyéb / nem ismert" }
+  ],
+
+  "categories": [
+    {
+      "id": "salary",
+      "name": "Munkabér",
+      "icon": "💰",
+      "description": "Munkabér utalás minden hónap 10. 18:00-ig. Hétközi utalás minden hónap 20.",
+      "forCallerTypes": ["employee", "former"],
+      "issues": [
+        {
+          "id": "no_salary",
+          "title": "Nem kapott fizetést",
+          "questions": [
+            {
+              "id": "prev_salary",
+              "text": "Korábban kapott már fizetést?",
+              "type": "yesno",
+              "noteYes": "Korábban kapott fizetést: Igen",
+              "noteNo": "Korábban NEM kapott fizetést (első fizetés)"
+            },
+            {
+              "id": "bank_change",
+              "text": "Volt mostanában módosítás a bankszámlában?",
+              "type": "yesno",
+              "noteYes": null,
+              "noteNo": "Bankszámla változás: Nem volt"
+            },
+            {
+              "id": "bank_change_date",
+              "text": "Mikor volt a bankszámla változás?",
+              "type": "date",
+              "showIf": "bank_change=yes",
+              "noteTemplate": "Bankszámla változás dátuma: {value}"
+            },
+            {
+              "id": "bank_name",
+              "text": "Melyik banknál?",
+              "type": "text",
+              "showIf": "bank_change=yes",
+              "placeholder": "Bank neve",
+              "noteTemplate": "Bank: {value}"
+            },
+            {
+              "id": "declaration_submitted",
+              "text": "Adott le nyilatkozatot a változásról?",
+              "type": "yesno",
+              "showIf": "bank_change=yes",
+              "noteYes": null,
+              "noteNo": "Nyilatkozat leadása: NEM adott le"
+            },
+            {
+              "id": "declaration_when",
+              "text": "Mikor adta le a nyilatkozatot?",
+              "type": "date",
+              "showIf": "declaration_submitted=yes",
+              "noteTemplate": "Nyilatkozat leadva: {value}"
+            },
+            {
+              "id": "declaration_where",
+              "text": "Hol adta le?",
+              "type": "select",
+              "showIf": "declaration_submitted=yes",
+              "options": ["Irodában", "Fogadóórán", "Emailben", "Postán"],
+              "noteTemplate": "Leadás helye: {value}"
+            },
+            {
+              "id": "payslip_check",
+              "text": "Bérjegyzéket megnézni: utaltunk-e neki?",
+              "type": "yesno",
+              "noteYes": "Bérjegyzék ellenőrizve: Volt utalás",
+              "noteNo": "Bérjegyzék ellenőrizve: NEM volt utalás"
+            },
+            {
+              "id": "work_location",
+              "text": "Hol dolgozik?",
+              "type": "text",
+              "placeholder": "Telephely / csarnok",
+              "noteTemplate": "Munkahely: {value}"
+            },
+            {
+              "id": "work_since",
+              "text": "Mióta dolgozik nálunk?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony kezdete: {value}"
+            },
+            {
+              "id": "bank_account_given",
+              "text": "Bankszámlaszámot adott-e le?",
+              "type": "yesno",
+              "noteYes": "Bankszámlaszám leadva: Igen",
+              "noteNo": "Bankszámlaszám leadva: NEM"
+            },
+            {
+              "id": "bank_account_where",
+              "text": "Hol adta le?",
+              "type": "select",
+              "showIf": "bank_account_given=yes",
+              "options": ["Irodában", "Fogadóórán", "Emailben", "Postán"],
+              "noteTemplate": "Bankszámlaszám leadva: {value}"
+            },
+            {
+              "id": "account_number",
+              "text": "Bankszámlaszám egyeztetés",
+              "type": "text",
+              "placeholder": "XXXXXXXX-XXXXXXXX-XXXXXXXX",
+              "showIf": "bank_account_given=yes",
+              "noteTemplate": "Egyeztetett számlaszám: {value}"
+            }
+          ],
+          "answer": "Minden hónapban, legkésőbb 10-én 18:00-ig mindenkinek meg kell kapnia a munkabérét.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "no_payslip",
+          "title": "Nem kapott bérjegyzéket",
+          "questions": [
+            {
+              "id": "payslip_salary_received",
+              "text": "A fizetését megkapta?",
+              "type": "yesno",
+              "noteYes": "Fizetést megkapta: Igen",
+              "noteNo": "Fizetést megkapta: NEM"
+            },
+            {
+              "id": "payslip_email_given",
+              "text": "Adott le e-mail címet és nyilatkozatot?",
+              "type": "yesno",
+              "noteYes": "Email + nyilatkozat leadva: Igen",
+              "noteNo": "Email + nyilatkozat leadva: NEM"
+            }
+          ],
+          "answer": "Fogadóórán vagy az irodánkban megtekintheti és kaphat hiteles bérjegyzéket. Ha nem adott le nyilatkozatot, fogadó órán vagy az irodában személyesen megtudja ezt tenni.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "bonus_complaint",
+          "title": "Fizetés bónusz miatt reklamál",
+          "questions": [
+            {
+              "id": "bonus_payslip_check",
+              "text": "Bérjegyzék alapján egyeztetve?",
+              "type": "yesno",
+              "noteYes": "Bérjegyzék egyeztetve: Igen",
+              "noteNo": "Bérjegyzék egyeztetve: NEM"
+            },
+            {
+              "id": "bonus_time_issue",
+              "text": "Időadatokban vagy bónusz mértékben eltérés van?",
+              "type": "yesno",
+              "noteYes": "Eltérés van az időadatokban/bónuszban",
+              "noteNo": "Nincs eltérés"
+            },
+            {
+              "id": "bonus_issue_detail",
+              "text": "Mi a probléma részlete?",
+              "type": "text",
+              "showIf": "bonus_time_issue=yes",
+              "placeholder": "Eltérés leírása",
+              "noteTemplate": "Bónusz probléma: {value}"
+            }
+          ],
+          "answer": "Kérjük meg, hogy forduljon a műszakvezetőjéhez. Kérjen tőle egy módosított jelenléti ívet, ezt juttassa el hozzánk és újra bérszámfejtjük az új jelenléti ív alapján. Ha az egyeztetés után is kifogással él, rögzítsük a problémát.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "garnishment",
+          "title": "Letiltás / Végrehajtás",
+          "answer": "1 nap alatt rögzítjük. Postán vagy emailben értesítjük a munkavállalót. Sok esetben nem veszik át, de a letiltást attól még érvényre jut. Letiltást csak akkor szüneteltetünk, ha a NAV vagy a végrehajtó hivatalosan értesít minket erről. Bármilyen változtatással, kéréssel kapcsolatban a végrehajtót keresse. A letiltás utalása 1-2 napot csúszhat (pl. gyerektartás).",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "executor_issue",
+          "title": "A végrehajtó problémát jelez",
+          "answer": "Felvenni az adatokat és a munkaügyre kell továbbítani az ügyet. Több napig tart az ügyintézés.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "debt_amount",
+          "title": "Mennyi a hátralék?",
+          "answer": "Adatok felvétele után továbbítani a munkaügyre.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "employer_cert",
+          "title": "Munkáltatói igazolás kérése",
+          "questions": [
+            {
+              "id": "cert_purpose",
+              "text": "Milyen ügyhöz kéri a munkáltatói igazolást?",
+              "type": "text",
+              "placeholder": "Pl. hitel, albérlet, stb.",
+              "noteTemplate": "Igazolás célja: {value}"
+            },
+            {
+              "id": "cert_bank",
+              "text": "Melyik banktól?",
+              "type": "text",
+              "placeholder": "Bank neve",
+              "noteTemplate": "Bank: {value}"
+            },
+            {
+              "id": "cert_income",
+              "text": "Fel kell tüntetni jövedelmet?",
+              "type": "yesno",
+              "noteYes": "Jövedelem feltüntetése: Igen",
+              "noteNo": "Jövedelem feltüntetése: Nem szükséges"
+            },
+            {
+              "id": "cert_income_months",
+              "text": "Hány havi jövedelem szükséges?",
+              "type": "select",
+              "showIf": "cert_income=yes",
+              "options": ["Előző 1 hónap", "Előző 3 hónap", "Előző 6 hónap", "Előző 12 hónap"],
+              "noteTemplate": "Jövedelem időszak: {value}"
+            },
+            {
+              "id": "cert_pickup",
+              "text": "Hogy szeretné átvenni?",
+              "type": "select",
+              "options": ["Irodában", "Fogadóórán", "Emailben", "Postán"],
+              "noteTemplate": "Átvétel módja: {value}"
+            },
+            {
+              "id": "cert_contact",
+              "text": "E-mail vagy postacím egyeztetése",
+              "type": "text",
+              "placeholder": "Email cím vagy postacím",
+              "noteTemplate": "Kapcsolat: {value}"
+            }
+          ],
+          "answer": "Jövedelemmel: 5. munkanapon 14:00 után vehető át vagy kerül elküldésre. Jövedelem nélkül: 1 munkanap.\n\n⚠️ EFO-s, egyszerűsített, alkalmi foglalkoztatásban dolgozó, diák, gyakornok, nyugdíjas munkavállaló NEM kaphat munkáltatói igazolást - csak foglalkoztatási igazolást adunk ki.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "travel_cost",
+          "title": "Útiköltség nincs elszámolva",
+          "answer": "Minden esetben a gyár HR osztályon kell jelezni, ha valaki saját autóval szeretne bejárni. A gyár rögzíti és utána küldi el a cégünknek az irodába. Amennyiben nem vagy tévesen kapta meg ezt az összeget, a gyár HR osztályán kell jelezni. Mint mindent, ezt is a gyár által leadott adatok alapján számítunk és fizetünk ki.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "advance",
+          "title": "Előleg kérése",
+          "answer": "A próbaidő letelte után lehet kérni.\n• Max. 15.000 Ft - a köv. havi bérből levonjuk.\n• Temetési előleg: 50.000 Ft - következő 2 havi fizetésből lesz levonva.\n\nMindkettőhöz nyomtatványt kell kitölteni, melyet az irodában vagy fogadóórán tud kérni. Az igénylés napjától számítva néhány nap a kifizetés.",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    },
+    {
+      "id": "sick_leave",
+      "name": "Táppénz",
+      "icon": "🏥",
+      "description": "Táppénz csak azokra a napokra jár, amelyekre be volt osztva. NEM jár a betegszabadság lejártát követő szabadnapra, heti pihenőnapra és munkaszüneti napra.",
+      "forCallerTypes": ["employee", "former"],
+      "issues": [
+        {
+          "id": "sick_pay_info",
+          "title": "Táppénz kifizetéséről érdeklődik",
+          "answer": "A leadástól számítva 2 hetet szoktunk mondani a kifizetésre. A táppénz feldolgozása hosszabb időt vesz igénybe.\n\nHa betegszabadságon volt, akkor a következő havi bérével lesz kifizetve. (Adott évben az első 15 nap betegszabadság, a továbbiak táppénznek minősülnek).\n\nMi nem tudjuk megmondani, hogy a munkavállaló táppénzen vagy betegszabadságon volt. Kérjük a türelmét a kifizetésig.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "no_sick_pay",
+          "title": "Nem kapott táppénzt",
+          "questions": [
+            {
+              "id": "sick_from",
+              "text": "Mikor volt táppénzen? (Mettől)",
+              "type": "date",
+              "noteTemplate": "Táppénz kezdete: {value}"
+            },
+            {
+              "id": "sick_to",
+              "text": "Meddig volt táppénzen?",
+              "type": "date",
+              "noteTemplate": "Táppénz vége: {value}"
+            },
+            {
+              "id": "sick_paper_when",
+              "text": "Mikor adta le a táppénzes papírt?",
+              "type": "date",
+              "noteTemplate": "Táppénzes papír leadva: {value}"
+            },
+            {
+              "id": "sick_paper_where",
+              "text": "Hol adta le?",
+              "type": "select",
+              "options": ["Irodában", "Fogadóórán", "Gyárban (műszakvezetőnek)", "Postán"],
+              "noteTemplate": "Leadás helye: {value}"
+            },
+            {
+              "id": "sick_paper_who",
+              "text": "Kinek adta le?",
+              "type": "text",
+              "placeholder": "Név / beosztás",
+              "noteTemplate": "Leadva (kinek): {value}"
+            },
+            {
+              "id": "sick_payslip_check",
+              "text": "Bérjegyzéken volt-e táppénz utalás?",
+              "type": "yesno",
+              "noteYes": "Bérjegyzéken: volt táppénz utalás",
+              "noteNo": "Bérjegyzéken: NEM volt táppénz utalás"
+            }
+          ],
+          "answer": "Ha a gyárban műszakvezetőnek/sorvezetőnek adta le, az hozzánk később érkezik meg.\nHa az irodában vagy fogadóórán, akkor kb. 2 hét vagy a következő bérével lesz kifizetve.\n\nAz évben az első 15 nap betegszabadságnak számít (hó végi bérrel utaljuk), ha ettől többet volt betegen, akkor táppénznek minősül (2 hetet szoktunk mondani).\n\n⚠️ Ha a leadás több mint 2 hete volt ÉS a fizetés is megvolt, csak akkor továbbítjuk az ügyet.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "sick_deadline",
+          "title": "Leadási határidő és kifizetés",
+          "answer": "Megkérjük, hogy minél hamarabb adja le, legkésőbb a hónap végéig. A leadástól számítva 2 hetet szoktunk mondani, de legkésőbb a következő havi fizetéskor utaljuk.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "unverified_sick",
+          "title": "Nem igazolt táppénz (mit jelent)",
+          "answer": "Tudunk róla, hogy táppénzen volt, de a bérszámfejtésig nem került feldolgozásra. Később lesz kifizetve.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "lost_sick_paper",
+          "title": "Elvesztette a táppénzes papírt",
+          "answer": "A háziorvos tud kiállítani hiteles másolatot.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "sick_general",
+          "title": "Táppénz általános információ",
+          "answer": "Csak az eredeti táppénzes papírt fogadjuk el!\nLeadható: gyárban kihelyezett ládába, fogadóórán, az irodánkban, vagy postai úton ajánlva.\n\n━━━━ Meddig jár? ━━━━\nAz igazolt keresőképtelenség idejéig, de legfeljebb 1 évig (ha van előtte 1 éves folyamatos munkaviszony).\n\n━━━━ Hány százalék? ━━━━\n• Betegszabadság (első 15 nap): távolléti díj 70%-a\n• Táppénz: napi átlagkereset 50-60%-a (kódtól függően 100% is lehet)\n\n━━━━ Táppénz kódok ━━━━\n1-es (üzemi baleset): 100%\n2-es (foglalkozási betegség): munkáltatót terhelheti\n3-as (közúti baleset): van betegszabadság, utána táppénz\n4-es (egyéb baleset): van betegszabadság, utána táppénz\n5-ös (beteg gyermek ápolása): nincs betegszabadság, táppénz\n6-os (szülés): nincs betegszabadság, táppénz\n7-es (karantén): nincs betegszabadság, táppénz\n8-as (egyéb betegség): van betegszabadság, utána táppénz\n9-es (veszélyeztetett terhesség): nincs betegszabadság, táppénz\n\n⚠️ A táppénz összege bruttó érték, 15% SZJA vonatkozik rá!",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    },
+    {
+      "id": "resignation",
+      "name": "Kilépés / Leszámolás",
+      "icon": "🚪",
+      "forCallerTypes": ["employee", "former"],
+      "issues": [
+        {
+          "id": "settlement_process",
+          "title": "Leszámolás menete",
+          "answer": "1️⃣ Fáradjon be az irodánkba\n2️⃣ Kap egy kilépőlapot, amellyel beengedik az üzembe\n3️⃣ Adja le a felvett eszközöket (belépő kártya, öltöző kulcsa, munkaruha stb.) - amit nem ad le, levonják a béréből\n4️⃣ Kap egy jelenléti ívet - nézze át, ez alapján készül a leszámolási bér\n5️⃣ A dokumentumokat hozza vissza az irodába\n6️⃣ Aláírja a munkaviszony megszüntető nyilatkozatot\n\n➡️ Ettől a dátumtól az 5. munkanapon: utalás + postázzuk a papírokat ajánlva\n\nA munkaviszony megszüntetővel igazolja, hogy a leszámolása folyamatban van (pl. munkanélküli segélyhez).",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "email_resignation",
+          "title": "Felmondás emailben vagy postán",
+          "answer": "Ha nem tud bejönni, felmondhat emailben vagy levélben is.\n\n✍️ Kézzel írott felmondás tartalma:\n• \"Felmondás!\"\n• Név, születési hely és idő, adószám\n• \"A mai napon szeretnék felmondani a [Cégnév]-nél.\"\n• Dátum, aláírás, levelezési cím\n\n📧 Emailen: fényképezze le és csatolja mellékletként\n📮 Postán: ajánlva küldje\n\n⚠️ Amit felvett (munkaruha, belépő kártya, kulcs stb.) le lesz vonva a béréből! Ha később leadja, visszautaljuk.",
+          "action": "Lezárás"
+        },
+        {
+          "id": "email_resignation_check",
+          "title": "Emailen mondott fel - megkaptuk?",
+          "questions": [
+            {
+              "id": "resign_email_from",
+              "text": "Melyik email címről küldte?",
+              "type": "text",
+              "placeholder": "Feladó email cím",
+              "noteTemplate": "Felmondás feladó: {value}"
+            },
+            {
+              "id": "resign_email_to",
+              "text": "Melyik email címre küldte?",
+              "type": "text",
+              "placeholder": "Címzett email cím",
+              "noteTemplate": "Felmondás címzett: {value}"
+            },
+            {
+              "id": "resign_email_when",
+              "text": "Mikor küldte el?",
+              "type": "date",
+              "noteTemplate": "Felmondás elküldve: {value}"
+            }
+          ],
+          "answer": "Utánanézünk és visszajelzünk.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "card_not_working",
+          "title": "Nem engedi be a belépő kártyája",
+          "answer": "Le van mondva a munkája. Nem tudtuk eddig értesíteni, vagy a gyár nem küldte még át az információt az irodánknak.\n\nMegkérjük fáradjon be az irodánkba leszámolni.",
+          "action": "Lezárás - Leszámolás szükséges"
+        },
+        {
+          "id": "no_settlement_salary",
+          "title": "Nem kapta meg a leszámolási bérét",
+          "questions": [
+            {
+              "id": "settle_office_visit",
+              "text": "Volt bent az irodában leszámolni?",
+              "type": "yesno",
+              "noteYes": null,
+              "noteNo": "Irodában NEM volt leszámolni"
+            },
+            {
+              "id": "settle_office_when",
+              "text": "Mikor volt bent az irodában?",
+              "type": "date",
+              "showIf": "settle_office_visit=yes",
+              "noteTemplate": "Irodában leszámolt: {value}"
+            },
+            {
+              "id": "settle_office_info",
+              "text": "⚠️ Kérjük meg, hogy fáradjon be az irodába leszámolni!",
+              "type": "info",
+              "showIf": "settle_office_visit=no"
+            },
+            {
+              "id": "settle_email_resign",
+              "text": "E-mailen mondott fel?",
+              "type": "yesno",
+              "noteYes": "E-mailen mondott fel",
+              "noteNo": null
+            },
+            {
+              "id": "settle_email_from",
+              "text": "Melyik email címről küldte?",
+              "type": "text",
+              "showIf": "settle_email_resign=yes",
+              "placeholder": "Feladó email cím",
+              "noteTemplate": "Felmondás feladó: {value}"
+            },
+            {
+              "id": "settle_email_to",
+              "text": "Melyik email címre küldte?",
+              "type": "text",
+              "showIf": "settle_email_resign=yes",
+              "placeholder": "Címzett email cím",
+              "noteTemplate": "Felmondás címzett: {value}"
+            },
+            {
+              "id": "settle_email_when",
+              "text": "Mikor küldte el?",
+              "type": "date",
+              "showIf": "settle_email_resign=yes",
+              "noteTemplate": "Felmondás elküldve: {value}"
+            },
+            {
+              "id": "settle_items_returned",
+              "text": "Leadta a gyárban a felvett dolgokat?",
+              "type": "yesno",
+              "noteYes": "Felvett dolgok leadva: Igen",
+              "noteNo": "Felvett dolgok leadva: NEM"
+            },
+            {
+              "id": "settle_contract_signed",
+              "text": "Mikor írta alá a munkaviszony megszüntetőt?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony megszüntető aláírva: {value}"
+            }
+          ],
+          "answer": "Ettől a naptól számítva az 5. munkanap este 6 óráig kell a leszámolási bérnek megérkeznie.\n\n⚠️ Volt-e táppénzen? A táppénzes papírt mikor és hol adta le? Ha a leszámolással egyszerre az irodában, akkor az néhány nap késéssel lesz elszámolva (Budapesten számfejtik, 5 napos határidőbe ritkán fér bele).\n\nKérjük az ügyfél türelmét, néhány nap múlva valószínűleg meg fogja kapni.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "no_settlement_papers",
+          "title": "Nem kapta meg a leszámolási papírokat",
+          "questions": [
+            {
+              "id": "papers_office_when",
+              "text": "Mikor volt bent az irodában leszámolni?",
+              "type": "date",
+              "noteTemplate": "Irodában leszámolt: {value}"
+            },
+            {
+              "id": "papers_email_resign",
+              "text": "E-mailen mondott fel?",
+              "type": "yesno",
+              "noteYes": "E-mailen mondott fel",
+              "noteNo": null
+            },
+            {
+              "id": "papers_email_from",
+              "text": "Melyik email címről küldte?",
+              "type": "text",
+              "showIf": "papers_email_resign=yes",
+              "placeholder": "Feladó email cím",
+              "noteTemplate": "Felmondás feladó: {value}"
+            },
+            {
+              "id": "papers_email_to",
+              "text": "Melyik email címre küldte?",
+              "type": "text",
+              "showIf": "papers_email_resign=yes",
+              "placeholder": "Címzett email cím",
+              "noteTemplate": "Felmondás címzett: {value}"
+            },
+            {
+              "id": "papers_email_when",
+              "text": "Mikor küldte el?",
+              "type": "date",
+              "showIf": "papers_email_resign=yes",
+              "noteTemplate": "Felmondás elküldve: {value}"
+            },
+            {
+              "id": "papers_items_returned",
+              "text": "Leadta a gyárban a felvett dolgokat?",
+              "type": "yesno",
+              "noteYes": "Felvett dolgok leadva: Igen",
+              "noteNo": "Felvett dolgok leadva: NEM"
+            },
+            {
+              "id": "papers_contract_signed",
+              "text": "Mikor írta alá a munkaviszony megszüntetőt?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony megszüntető aláírva: {value}"
+            },
+            {
+              "id": "papers_postal_address",
+              "text": "Postázási cím egyeztetése",
+              "type": "text",
+              "placeholder": "Irányítószám, város, utca, házszám",
+              "noteTemplate": "Postázási cím: {value}"
+            }
+          ],
+          "answer": "Ettől a naptól számítva az 5. munkanap adjuk postára ajánlva. A postás fogja vinni, alá kell majd írnia.\n\nLehetséges hiba: rossz postázási cím. Sok esetben nem veszik át, így idővel visszakerül hozzánk.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "lost_settlement_papers",
+          "title": "Elvesztette a leszámolási papírokat",
+          "questions": [
+            {
+              "id": "lost_work_location",
+              "text": "Hol dolgozott nálunk?",
+              "type": "text",
+              "placeholder": "Telephely / csarnok",
+              "noteTemplate": "Munkahely: {value}"
+            },
+            {
+              "id": "lost_work_from",
+              "text": "Mettől dolgozott?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony kezdete: {value}"
+            },
+            {
+              "id": "lost_work_to",
+              "text": "Meddig dolgozott?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony vége: {value}"
+            },
+            {
+              "id": "lost_postal_address",
+              "text": "Postázási cím",
+              "type": "text",
+              "placeholder": "Irányítószám, város, utca, házszám",
+              "noteTemplate": "Postázási cím: {value}"
+            }
+          ],
+          "answer": "Kérés: postázzuk ki újra.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "no_tb_book",
+          "title": "Nem kapta meg a TB kiskönyvét leszámolás után",
+          "answer": "GYED vagy GYED extra továbbfolyósítása van - addig nálunk van.\n\n• Ha új munkahelye van: ott kell kérni a továbbfolyósítást, nálunk pedig le kell mondania. Ekkor átveheti, vagy a két cég egymás között átküldi.\n• Ha nem helyezkedett el: igényelnie kell a passzív folyósítást.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "factory_takeover",
+          "title": "Átveszi a gyár",
+          "answer": "Nem szükséges bejönni leszámolni. Amikor a gyárban aláírja a szerződést, akkor aláíratják vele a kilépő papírt is. Ennek dátumától számítva az 5. munkanapon utaljuk a bérét.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "cafeteria_after_settlement",
+          "title": "Cafetéria ha leszámolt",
+          "answer": "1 hónapban csak egyszer utalunk cafetériát. Minden hónapban a fizetéssel együtt (10-én). Ha hó közben számolt le, akkor is.\n\nMegkérjük várjon türelemmel a következő havi utalásig (1-2 nap eltérés lehet a Bank rendszerén).\n\nHa nem lekérdezhető a számlaszám vagy nem nyilatkozott korábban, vagy ő úgy kérte: készpénz megváltás történik. Ebből viszont adót vonnak le.",
+          "action": "Lezárás"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "name": "Szabadság",
+      "icon": "🏖️",
+      "forCallerTypes": ["employee"],
+      "issues": [
+        {
+          "id": "leave_calculation",
+          "title": "Szabadság számítása",
+          "answer": "Alapszabadság: 20 nap + 25 éves kortól 3 évente +1 munkanap\n\n━━━━ Extra szabadnapok ━━━━\n• 1 gyermek után: +2 munkanap\n• 2 gyermek után: +4 munkanap\n• 3 vagy több gyermek után: +7 munkanap\n• Fogyatékkal élő gyermek után: +2 munkanap\n• MMK-s (40% egészségkárosodás): +5 munkanap\n\nMaximum 30 nap lehet, ebből 7 nappal a munkavállaló rendelkezhet.\n\n⚠️ Próbaidő alatt nem jár szabadság!",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "maternity_leave",
+          "title": "Szülési szabadság",
+          "answer": "Időtartam: 168 nap (24 hét)\n\nA szülés várható ideje előtt 4 héttel vehető igénybe. Nemcsak a vér szerinti anya, hanem az örökbefogadó anya is igénybe veheti.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "paternity_leave",
+          "title": "Apasági szabadság",
+          "answer": "Feltétel: a gyermek a nevén legyen, születésétől számítva 2 hónapon belül vehető igénybe.\n\nIdőtartam: 10 nap - az első 5 napra 100%-os távolléti díj jár.\n\nA műszakvezetővel kell egyeztetni, hogy melyik napon veszi igénybe. Nyomtatványt kell kitölteni.\n\nSzükséges dokumentumok:\n• Gyermek születési anyakönyvi kivonata\n• TAJ + lakcímkártya másolata\n\nLeadás: irodában",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "bereavement_leave",
+          "title": "Elhalálozási szabadság",
+          "answer": "Közvetlen hozzátartozó elhalálozása esetén 2 nap rendkívüli szabadság jár. Igényelni kell!\n\nSzükséges: halotti bizonyítvány másolata.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "unpaid_leave",
+          "title": "Fizetetlen szabadság",
+          "answer": "Van rá lehetőség. A gyárban kell először igényelni és engedélyeztetni, majd mi vagyunk az utolsó jóváhagyók.",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    },
+    {
+      "id": "cafeteria",
+      "name": "Cafetéria",
+      "icon": "🍽️",
+      "description": "Cafetéria utalás minden hónapban 1x a fizetés napján (10-én), ha korábban leszámolt, akkor is!",
+      "forCallerTypes": ["employee", "former"],
+      "issues": [
+        {
+          "id": "cafeteria_general",
+          "title": "Cafetéria általános információ",
+          "answer": "A megkötéshez szükséges: név, szül.idő, anyja neve.\nKeretszerződés leadása: irodában, fogadóórán, emailen vagy postán.\n\nUtalás: fizetéssel egyidejűleg minden hónap 10-én (2-3 napot késhet a Bank rendszerén). 1 hónapban csak egyszer van kifizetés, időarányosan.\n\n━━━━ Akinek NINCS szerződése ━━━━\nMeghatalmazással nyitunk a Bankban. A dolgozónak nem kell leadnia külön a számlaszámot, mert nyitás után a bank egyből közli velünk. Később már csak a Bankból megkapott példányt kell átvennie tőlünk.\n\n━━━━ Akinek VAN szerződése ━━━━\nLe tudjuk kérdezni a Banktól. Viszont ha bármilyen fennakadás van (pl. dupla számlaszám/kártya, névelírás/aláíratlan szerződés), neki kell orvosolni a problémát.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "no_cafeteria",
+          "title": "Nem kapott cafetériát",
+          "questions": [
+            {
+              "id": "contract_submitted",
+              "text": "Adott le keretszerződést?",
+              "type": "yesno",
+              "noteYes": null,
+              "noteNo": "Keretszerződés: NEM adott le"
+            },
+            {
+              "id": "contract_when",
+              "text": "Mikor adta le a keretszerződést?",
+              "type": "date",
+              "showIf": "contract_submitted=yes",
+              "noteTemplate": "Keretszerződés leadva: {value}"
+            },
+            {
+              "id": "contract_where",
+              "text": "Hol adta le?",
+              "type": "select",
+              "showIf": "contract_submitted=yes",
+              "options": ["Irodában", "Fogadóórán", "Emailben", "Postán"],
+              "noteTemplate": "Leadás helye: {value}"
+            },
+            {
+              "id": "contract_info",
+              "text": "⚠️ Tájékoztassa az ügyfelet: a bankszámlához hasonlóan küldje el vagy adja le a keretszerződést!",
+              "type": "info",
+              "showIf": "contract_submitted=no"
+            }
+          ],
+          "answer": "Átfutási idő: kb. 2 hét.\n\nHa valamilyen okból nem lekérdezhető: adategyeztetés az irodában, majd a bankban.\n\nHa továbbra sem jó: valószínűleg dupla szerződése van nyitva. Az egyiket szüntesse meg, majd jelezze nekünk melyik a helyes (Bankból hozott nyilatkozattal).",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    },
+    {
+      "id": "family_benefits",
+      "name": "Családi kedvezmények",
+      "icon": "👨‍👩‍👧‍👦",
+      "description": "Ez az oldal frissítésre szorul a 2026-os jogszabályoknak megfelelően",
+      "forCallerTypes": ["employee"],
+      "issues": [
+        {
+          "id": "benefit_order",
+          "title": "A kedvezmények érvényesítésének sorrendje",
+          "answer": "1. Négy vagy több gyermeket nevelő anyák kedvezménye\n2. 25 év alatti fiatalok kedvezménye\n3. 30 év alatti anyák kedvezménye\n4. Személyi kedvezmény\n5. Első házasok kedvezménye\n6. Családi kedvezmény\n7. Családi járulékkedvezmény",
+          "action": "Tájékoztatás"
+        },
+        {
+          "id": "family_tax_credit",
+          "title": "Családi adókedvezmény",
+          "answer": "━━━━ Összegek ━━━━\n• 1 gyerek: 66.670 Ft 15%-a = 10.000 Ft\n• 2 gyerek: 133.330 Ft 15%-a = 20.000 Ft/gyermek\n• 3+ gyerek: 220.000 Ft 15%-a = 33.000 Ft/gyermek\n\n━━━━ Kik vehetik igénybe? ━━━━\n• Aki családi pótlékra jogosult\n• Várandós nő (orvosi igazolás kell) a terhesség 91. napjától és vele közös háztartásban élő házastárs\n• Házastárs (ha különböző a nevük, házassági anyakönyvi kivonat kell)\n• Élettárs, akik vér szerinti szülők\n• Elvált szülők is, ha közösen nevelik felváltva a gyermeküket\n\n━━━━ Szükséges dokumentumok ━━━━\n• Saját és gyermek adókártya, TAJ kártya\n• Családi adókedvezmény nyilatkozat kitöltése\n\n━━━━ Meddig jár? ━━━━\n• A gyermek 16 éves koráig\n• Meghosszabbodik, ha a gyermek nappali tagozaton köznevelési intézménybe jár\n• Az érettségi megszerzésével megszűnik (egyetemi hallgató után nem jár!)",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "csed",
+          "title": "CSED (Csecsemőgondozási díj)",
+          "answer": "Időtartam: a gyerek születése előtt 28 naptól - 1/2 éves korig (168 nap / 24 hét)\n\n⚠️ CSED mellett NEM lehet keresőtevékenységet végezni!\n• Családi adókedvezmény igénybe vehető rá\n• A jövedelem 100%-a, csak 15% SZJA-t vonnak belőle\n\n━━━━ Feltétel ━━━━\n• Szülést megelőző 2 évben 365 napig volt TB jogviszonya\n• A szülés során is biztosítva van, vagy max a szülés előtt 42 nappal szűnt meg\n\nIntézés: TB kolléganőnek továbbítani a kitöltött nyomtatványt. Határozatot fog kapni róla. Átfutási idő: 30 nap.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "gyes",
+          "title": "GYES",
+          "answer": "Fizetéskor utaljuk minden hónap 10-ig.\n\nIdőtartam: alanyi jogon jár 1/2 éves kortól - 3 éves korig (amennyiben nem folyósítanak más juttatást a gyermek után)\n\n━━━━ Keresőtevékenység GYES mellett ━━━━\n• A gyermek féléves koráig: nem lehet keresőtevékenységet végezni\n• Utána: bármennyit dolgozhat\n• Tartósan beteg/fogyatékos gyermek és ikergyermekek esetén: 1 éves korig\n• Nagyszülő GYES mellett: csak a gyermek 3 éves kora után, max heti 30 órában (vagy korlátlanul, ha otthonában történik)",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "gyed",
+          "title": "GYED",
+          "answer": "⚠️ GYED mellett akár teljes munkaidőben lehet dolgozni!\n\nIdőtartam: a CSED lejártát követően 1/2 - 2 éves korig jár\n\n━━━━ Ki jogosult? ━━━━\n• Aki CSED-re jogosult, az GYED-re is\n• A gyermeket saját háztartásban nevelő szülő, aki a születést megelőzően 2 éven belül 365 napot biztosított volt\n\nSzülőnek minősül: vér szerinti és örökbefogadó szülő és a vele együttélő házastárs, gyám, örökbe fogadni kívánó személy\n\nA 365 napba beszámít: EU-ban leigazolt biztosítás, hazai baleseti táppénz, köznevelési/felsőoktatási intézményben eltöltött 1 évnél hosszabb időből 180 nap, REHAB folyósítás ideje\n\nLevonás: 10% nyugdíjjárulékot vonnak le\n\nA GYED folyósításról mi tudunk igazolást kiállítani.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "gyed_extra",
+          "title": "GYED EXTRA",
+          "answer": "Időtartam: 1/2 éves kortól (169. naptól) jár 2 éves korig\n• Visszamenőlegesen 6 hónapra igényelhető\n• A fizetés mellé jön\n• Ha leszámol, akkor is jár passzív jogon\n\n⚠️ Ha máshol elhelyezkedik, itt le kell mondania és ott kérni a továbbfolyósítást!\nFolyósítás alatt a TB kiskönyvet benntartjuk.\n\n━━━━ Feltétel ━━━━\n• 2 éven belül bedolgozott 365 nap\n• GYES megszüntető nyilatkozatot kell kitölteni\n• Azonos lakcímen kell lakniuk\n\n━━━━ Kérelemhez csatolni kell ━━━━\n• Gyermek szül. anyakönyvi kivonat másolata\n• Gyermek lakcím, TAJ kártyája\n• Igazolvány az egészségbizt. jogviszonyról és jövedelem igazolás\n\nHatározatot fog kapni (kb. 30 nap)\n\nLevonás: 15% jövedelemadó + 10% nyugdíjjárulék\n\nGYES igazolás kérés esetén: Az Államkincstár tud igazolást kiállítani.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "young_mother",
+          "title": "30 év alatti anyák kedvezménye",
+          "answer": "Az az anya veheti igénybe, aki 25. életévét betöltötte, de nincs még 30 éves.\n\nIgényelni kell!",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "first_marriage",
+          "title": "Első házasok kedvezménye",
+          "answer": "Szükséges: házassági anyakönyvi kivonat és nyilatkozat kitöltése.\n\nÖsszeg: együtt bruttó 33.335 Ft, azaz nettó 5.000 Ft adókedvezmény\nA házasságkötéstől számított 24 hónapig jár.\n\n✅ Akkor is jár, ha az egyik fél már volt házas!",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    },
+    {
+      "id": "recruitment",
+      "name": "Toborzás",
+      "icon": "👔",
+      "forCallerTypes": ["jobseeker"],
+      "issues": [
+        {
+          "id": "general_recruitment",
+          "title": "Általános toborzás",
+          "questions": [
+            {
+              "id": "recruit_name",
+              "text": "Név",
+              "type": "text",
+              "placeholder": "Teljes név",
+              "noteTemplate": "Jelentkező neve: {value}"
+            },
+            {
+              "id": "recruit_birth",
+              "text": "Születési idő",
+              "type": "date",
+              "noteTemplate": "Születési idő: {value}"
+            },
+            {
+              "id": "recruit_email",
+              "text": "E-mail cím",
+              "type": "text",
+              "placeholder": "email@pelda.hu",
+              "noteTemplate": "Email: {value}"
+            },
+            {
+              "id": "recruit_site",
+              "text": "Melyik telephelyre jelentkezik?",
+              "type": "select",
+              "options": ["Telephely1", "Telephely2", "Telephely3", "Egyéb"],
+              "noteTemplate": "Telephely: {value}"
+            },
+            {
+              "id": "recruit_commute",
+              "text": "Honnan járna be dolgozni?",
+              "type": "text",
+              "placeholder": "Város / település",
+              "noteTemplate": "Bejárás innen: {value}"
+            },
+            {
+              "id": "recruit_shifts",
+              "text": "Több műszakot tud vállalni?",
+              "type": "yesno",
+              "noteYes": "Több műszakot vállal: Igen",
+              "noteNo": "Több műszakot vállal: Nem"
+            },
+            {
+              "id": "recruit_education",
+              "text": "Iskolai / szakmai végzettsége?",
+              "type": "text",
+              "placeholder": "Végzettség",
+              "noteTemplate": "Végzettség: {value}"
+            },
+            {
+              "id": "recruit_experience",
+              "text": "Mivel foglalkozott eddig?",
+              "type": "text",
+              "placeholder": "Korábbi munkatapasztalat",
+              "noteTemplate": "Tapasztalat: {value}"
+            },
+            {
+              "id": "recruit_factory_exp",
+              "text": "Gyártásban mennyi tapasztalata van?",
+              "type": "text",
+              "placeholder": "Pl. 2 év",
+              "noteTemplate": "Gyártási tapasztalat: {value}"
+            },
+            {
+              "id": "recruit_phone",
+              "text": "Telefonszám",
+              "type": "text",
+              "placeholder": "+36...",
+              "noteTemplate": "Telefon: {value}"
+            }
+          ],
+          "answer": "Adatkezelési nyilatkozat felolvasása, ha nincs elfogadva a rendszerben vagy többen jelentkeznek.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "efo",
+          "title": "EFO (Egyszerűsített foglalkoztatás)",
+          "answer": "Toborzás kérdések + további információ az EFO-s munkához:\n\n• Egy évben 90 nap, 1 hónapban 15 nap és egymást követően legfeljebb 5 nap foglalkoztatás lehetséges\n• Akkor megy dolgozni, amikor hívják - napi bejelentés\n• A munkábajárást saját magának kell megoldani (nem szállhat fel a céges buszjáratra)\n• Nem számít szolgálatba\n• Nem jár rá táppénz, a TB-t maga fizeti\n• Nincs letiltás belőle",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "mmk_recruitment",
+          "title": "MMK-s (megváltozott munkaképességű) toborzás",
+          "questions": [
+            {
+              "id": "mmk_name",
+              "text": "Név",
+              "type": "text",
+              "placeholder": "Teljes név",
+              "noteTemplate": "Jelentkező neve: {value}"
+            },
+            {
+              "id": "mmk_birth",
+              "text": "Születési idő",
+              "type": "date",
+              "noteTemplate": "Születési idő: {value}"
+            },
+            {
+              "id": "mmk_email",
+              "text": "E-mail cím",
+              "type": "text",
+              "placeholder": "email@pelda.hu",
+              "noteTemplate": "Email: {value}"
+            },
+            {
+              "id": "mmk_location",
+              "text": "Hol keres munkát?",
+              "type": "text",
+              "placeholder": "Település / régió",
+              "noteTemplate": "Munkakeresés helye: {value}"
+            },
+            {
+              "id": "mmk_decision",
+              "text": "Rendelkezik MMK határozattal?",
+              "type": "yesno",
+              "noteYes": "MMK határozat: Van",
+              "noteNo": "MMK határozat: NINCS"
+            },
+            {
+              "id": "mmk_restrictions",
+              "text": "Van kizáró vagy korlátozó tényező?",
+              "type": "yesno",
+              "noteYes": null,
+              "noteNo": "Korlátozó tényező: Nincs"
+            },
+            {
+              "id": "mmk_restriction_detail",
+              "text": "Milyen korlátozás?",
+              "type": "text",
+              "showIf": "mmk_restrictions=yes",
+              "placeholder": "Korlátozás leírása",
+              "noteTemplate": "Korlátozás: {value}"
+            },
+            {
+              "id": "mmk_mobility",
+              "text": "Mozgásban korlátozott?",
+              "type": "yesno",
+              "noteYes": "Mozgásban korlátozott: Igen",
+              "noteNo": "Mozgásban korlátozott: Nem"
+            },
+            {
+              "id": "mmk_attention",
+              "text": "Igényel különösebb odafigyelést?",
+              "type": "yesno",
+              "noteYes": "Különös odafigyelés szükséges: Igen",
+              "noteNo": "Különös odafigyelés: Nem igényel"
+            },
+            {
+              "id": "mmk_standing",
+              "text": "Álló munkát tud végezni?",
+              "type": "yesno",
+              "noteYes": "Álló munka: Igen",
+              "noteNo": "Álló munka: Nem tud"
+            },
+            {
+              "id": "mmk_education",
+              "text": "Iskolai végzettsége?",
+              "type": "text",
+              "placeholder": "Végzettség",
+              "noteTemplate": "Végzettség: {value}"
+            },
+            {
+              "id": "mmk_computer",
+              "text": "Rendelkezik számítógépes ismerettel?",
+              "type": "yesno",
+              "noteYes": "Számítógépes ismeret: Van",
+              "noteNo": "Számítógépes ismeret: Nincs"
+            },
+            {
+              "id": "mmk_simple_work",
+              "text": "Nyitott az egyszerű betanított munkára?",
+              "type": "yesno",
+              "noteYes": "Betanított munka: Nyitott rá",
+              "noteNo": "Betanított munka: Nem nyitott"
+            },
+            {
+              "id": "mmk_hours",
+              "text": "Hány órában, hány műszakban tud dolgozni?",
+              "type": "text",
+              "placeholder": "Pl. napi 6 óra, 1 műszak",
+              "noteTemplate": "Munkaidő: {value}"
+            }
+          ],
+          "answer": "Adatvédelmi nyilatkozás",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "foreign_recruitment",
+          "title": "Külföldi toborzás",
+          "questions": [
+            {
+              "id": "foreign_name",
+              "text": "Név",
+              "type": "text",
+              "placeholder": "Teljes név",
+              "noteTemplate": "Jelentkező neve: {value}"
+            },
+            {
+              "id": "foreign_birth",
+              "text": "Születési idő",
+              "type": "date",
+              "noteTemplate": "Születési idő: {value}"
+            },
+            {
+              "id": "foreign_email",
+              "text": "E-mail cím",
+              "type": "text",
+              "placeholder": "email@pelda.hu",
+              "noteTemplate": "Email: {value}"
+            },
+            {
+              "id": "foreign_location",
+              "text": "Hol keres munkát?",
+              "type": "text",
+              "placeholder": "Ország / város",
+              "noteTemplate": "Munkakeresés helye: {value}"
+            },
+            {
+              "id": "foreign_language",
+              "text": "Milyen nyelven beszél? Milyen szinten?",
+              "type": "text",
+              "placeholder": "Pl. német B1, angol A2",
+              "noteTemplate": "Nyelvtudás: {value}"
+            },
+            {
+              "id": "foreign_car",
+              "text": "Van autója és ki tud utazni vele?",
+              "type": "yesno",
+              "noteYes": "Autó: Van, ki tud utazni",
+              "noteNo": "Autó: Nincs / nem tud kiutazni vele"
+            },
+            {
+              "id": "foreign_education",
+              "text": "Iskolai végzettsége, munkatapasztalata?",
+              "type": "text",
+              "placeholder": "Végzettség és tapasztalat",
+              "noteTemplate": "Végzettség/tapasztalat: {value}"
+            },
+            {
+              "id": "foreign_start",
+              "text": "Mikor tudna kezdeni?",
+              "type": "date",
+              "noteTemplate": "Kezdés lehetséges: {value}"
+            },
+            {
+              "id": "foreign_alone",
+              "text": "Egyedül utazna és lakna kint?",
+              "type": "yesno",
+              "noteYes": "Egyedül utazna: Igen",
+              "noteNo": "Egyedül utazna: Nem"
+            }
+          ],
+          "answer": "Jellemzően németországi, ausztriai munkák. Adatkezelési nyilatkozat felolvasása.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "student_recruitment",
+          "title": "Diák / Gyakornoki munka",
+          "questions": [
+            {
+              "id": "student_name",
+              "text": "Név",
+              "type": "text",
+              "placeholder": "Teljes név",
+              "noteTemplate": "Jelentkező neve: {value}"
+            },
+            {
+              "id": "student_birth",
+              "text": "Születési idő",
+              "type": "date",
+              "noteTemplate": "Születési idő: {value}"
+            },
+            {
+              "id": "student_email",
+              "text": "E-mail cím",
+              "type": "text",
+              "placeholder": "email@pelda.hu",
+              "noteTemplate": "Email: {value}"
+            },
+            {
+              "id": "student_fulltime",
+              "text": "Nappali tagozatos hallgató?",
+              "type": "yesno",
+              "noteYes": "Nappali tagozatos: Igen",
+              "noteNo": "Nappali tagozatos: Nem"
+            },
+            {
+              "id": "student_location",
+              "text": "Hol keres diák munkát?",
+              "type": "text",
+              "placeholder": "Település / régió",
+              "noteTemplate": "Munkakeresés helye: {value}"
+            },
+            {
+              "id": "student_commute",
+              "text": "Honnan járna be dolgozni?",
+              "type": "text",
+              "placeholder": "Város / település",
+              "noteTemplate": "Bejárás innen: {value}"
+            },
+            {
+              "id": "student_phone",
+              "text": "Telefonszám",
+              "type": "text",
+              "placeholder": "+36...",
+              "noteTemplate": "Telefon: {value}"
+            }
+          ],
+          "answer": "15 éves kortól jelentkezhet, feltétel a diák jogviszony.\n\n⚠️ Ha nincs 18 éves, az adatkezelési nyilatkozatot a szülőnek is fel kell olvasni!",
+          "forward": "Diákszövetkezeti projekt"
+        },
+        {
+          "id": "test_no_response",
+          "title": "Tesztet írt, nem kapott választ",
+          "questions": [
+            {
+              "id": "test_position",
+              "text": "Melyik pozícióra jelentkezett?",
+              "type": "text",
+              "placeholder": "Pozíció megnevezése",
+              "noteTemplate": "Pozíció: {value}"
+            },
+            {
+              "id": "test_when",
+              "text": "Mikor írta a tesztet?",
+              "type": "date",
+              "noteTemplate": "Teszt dátuma: {value}"
+            },
+            {
+              "id": "test_where",
+              "text": "Hol írta a tesztet?",
+              "type": "text",
+              "placeholder": "Helyszín",
+              "noteTemplate": "Teszt helyszíne: {value}"
+            }
+          ],
+          "answer": "Kérjük a türelmét a jelentkezésünkig. Fogjuk keresni, amint feldolgoztuk az eredményeket.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "test_passed",
+          "title": "Teszten megfelelt, mikor keresik?",
+          "answer": "Kérjük a türelmét a jelentkezésünkig. Fogjuk keresni, amint feldolgoztuk az eredményeket.\n\nProbondban megnézni: van-e esetleg információ a megjegyzés rovatban?",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "missed_contract",
+          "title": "Nem tudott eljönni szerződéskötésre",
+          "answer": "Listára helyezés.\n\nMegjegyzésbe: Nem tudott megjelenni szerződéskötésre. Szeretne kérni új időpontot szerződni.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "when_to_work",
+          "title": "Szerződést írt alá, nem tudja mikor kell mennie",
+          "answer": "Szerződéskötéskor adunk egy tájékoztatót, melyen szerepel mikor és hol kell megjelennie.\n\nA szerződésben is szerepel a munkába állás dátuma, az első oldalon nagyjából középen, kiemelve.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "missed_training",
+          "title": "Nem jelent meg az oktatáson",
+          "answer": "Ha nem jelent meg valamiért, akkor a szerződése semmissé vált.\n\nBe kell fáradnia az irodánkba új szerződést kötni. Másnap 9:00-ra.",
+          "action": "Irodába irányítás"
+        },
+        {
+          "id": "training_failed",
+          "title": "Az oktatáson nem felelt meg vagy nem érdekli",
+          "answer": "Be kell jönnie az irodába leszámolni a kapott jelenléti ívvel együtt. Ezt az időt kifizetjük neki a jelenléti ív alapján.",
+          "action": "Irodába irányítás"
+        },
+        {
+          "id": "new_interview",
+          "title": "Új interjúidőpont kérés",
+          "answer": "Listára helyezés.",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    },
+    {
+      "id": "company_inquiry",
+      "name": "Céges keresés",
+      "icon": "🏢",
+      "forCallerTypes": ["partner", "other"],
+      "issues": [
+        {
+          "id": "workforce_request",
+          "title": "Cég munkaerőt keres rajtunk keresztül",
+          "questions": [
+            {
+              "id": "wf_caller_name",
+              "text": "Az Ön nevét szeretném elkérni",
+              "type": "text",
+              "placeholder": "Telefonáló neve",
+              "noteTemplate": "Telefonáló: {value}"
+            },
+            {
+              "id": "wf_company",
+              "text": "Melyik cégtől telefonál?",
+              "type": "text",
+              "placeholder": "Cég neve",
+              "noteTemplate": "Cég: {value}"
+            },
+            {
+              "id": "wf_company_site",
+              "text": "Hol van a cég telephelye?",
+              "type": "text",
+              "placeholder": "Cím / település",
+              "noteTemplate": "Cég telephelye: {value}"
+            },
+            {
+              "id": "wf_contact_name",
+              "text": "Ki lesz a kapcsolattartó?",
+              "type": "text",
+              "placeholder": "Kapcsolattartó neve",
+              "noteTemplate": "Kapcsolattartó: {value}"
+            },
+            {
+              "id": "wf_contact_phone",
+              "text": "Kapcsolattartás telefonszáma",
+              "type": "text",
+              "placeholder": "+36...",
+              "noteTemplate": "Kapcsolattartó telefon: {value}"
+            },
+            {
+              "id": "wf_contact_email",
+              "text": "Kapcsolattartási email cím",
+              "type": "text",
+              "placeholder": "email@ceg.hu",
+              "noteTemplate": "Kapcsolattartó email: {value}"
+            },
+            {
+              "id": "wf_worker_type",
+              "text": "Milyen munkavállalóra lenne szükség?",
+              "type": "select",
+              "options": ["Normál", "MMK-s", "Diák", "Nyugdíjas", "EFO"],
+              "noteTemplate": "Munkavállaló típus: {value}"
+            },
+            {
+              "id": "wf_headcount",
+              "text": "Hány főre lenne szükség?",
+              "type": "text",
+              "placeholder": "Létszám",
+              "noteTemplate": "Létszámigény: {value} fő"
+            },
+            {
+              "id": "wf_requirements",
+              "text": "Van elvárás a jelöltekkel szemben?",
+              "type": "text",
+              "placeholder": "Végzettség, szaktudás stb.",
+              "noteTemplate": "Elvárások: {value}"
+            },
+            {
+              "id": "wf_job_description",
+              "text": "Milyen munkát kellene végezni?",
+              "type": "text",
+              "placeholder": "Munka leírása",
+              "noteTemplate": "Munka leírása: {value}"
+            },
+            {
+              "id": "wf_work_location",
+              "text": "Hol lenne a foglalkoztatás?",
+              "type": "text",
+              "placeholder": "Foglalkoztatás helye",
+              "noteTemplate": "Foglalkoztatás helye: {value}"
+            }
+          ],
+          "answer": "Köszönjük szépen, hogy megkereste cégünket igényével. Bízom benne, hogy segítségére tudunk lenni. Köszönjük szépen a megkeresést, a megbeszéltek szerint továbbítom kollégáimnak, bízom a sikeres együttműködésben!",
+          "forward": "Közvetlen felettes"
+        },
+        {
+          "id": "company_complaint",
+          "title": "Cég reklamáció miatt hív",
+          "questions": [
+            {
+              "id": "comp_caller",
+              "text": "Ki telefonál? Melyik cégtől?",
+              "type": "text",
+              "placeholder": "Név - Cég",
+              "noteTemplate": "Telefonáló: {value}"
+            },
+            {
+              "id": "comp_our_company",
+              "text": "Melyik cégünkkel áll kapcsolatban?",
+              "type": "text",
+              "placeholder": "Cégünk neve",
+              "noteTemplate": "Kapcsolatban áll: {value}"
+            },
+            {
+              "id": "comp_invoice_type",
+              "text": "Számla reklamáció típusa",
+              "type": "select",
+              "options": ["Vevői", "Szállítói", "Egyéb"],
+              "noteTemplate": "Reklamáció típus: {value}"
+            },
+            {
+              "id": "comp_contact",
+              "text": "Kapcsolattartó neve, telefonszáma, email",
+              "type": "text",
+              "placeholder": "Név, telefon, email",
+              "noteTemplate": "Kapcsolattartó: {value}"
+            },
+            {
+              "id": "comp_complaint",
+              "text": "Mi a panasza?",
+              "type": "text",
+              "placeholder": "Panasz leírása",
+              "noteTemplate": "Panasz: {value}"
+            }
+          ],
+          "answer": "Továbbítom az illetékes kolléga felé.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "searching_colleague",
+          "title": "Cég/magánszemély kollégánkat keresi",
+          "questions": [
+            {
+              "id": "search_caller",
+              "text": "Ki telefonál, melyik cégtől?",
+              "type": "text",
+              "placeholder": "Név - Cég",
+              "noteTemplate": "Telefonáló: {value}"
+            },
+            {
+              "id": "search_who",
+              "text": "Kit keres?",
+              "type": "text",
+              "placeholder": "Keresett kolléga neve",
+              "noteTemplate": "Keresi: {value}"
+            },
+            {
+              "id": "search_reason",
+              "text": "Milyen ügyben?",
+              "type": "text",
+              "placeholder": "Az ügy leírása",
+              "noteTemplate": "Ügy: {value}"
+            }
+          ],
+          "answer": "A rendszerben tudom rögzíteni a megkeresését és továbbítom a központ felé. Nincs lehetőségem kapcsolni vagy elérhetőséget megadni.\n\n⚠️ Ha nem felel meg: Kérjük meg, hogy hivatalos formában vegye fel velünk a kapcsolatot levélben vagy emailen keresztül.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "employee_info_request",
+          "title": "Cég munkavállalónkat keresi / információt kér",
+          "questions": [
+            {
+              "id": "empinfo_caller",
+              "text": "Ki telefonál? Melyik cégtől?",
+              "type": "text",
+              "placeholder": "Név - Cég",
+              "noteTemplate": "Telefonáló: {value}"
+            },
+            {
+              "id": "empinfo_who",
+              "text": "Kit keres? Milyen ügyben?",
+              "type": "text",
+              "placeholder": "Keresett személy - ügy",
+              "noteTemplate": "Keresi: {value}"
+            },
+            {
+              "id": "empinfo_what",
+              "text": "Mit szeretne megtudni a munkavállónkról?",
+              "type": "text",
+              "placeholder": "Kért információ",
+              "noteTemplate": "Kért információ: {value}"
+            },
+            {
+              "id": "empinfo_purpose",
+              "text": "Mihez szükséges az információ?",
+              "type": "text",
+              "placeholder": "Információ célja",
+              "noteTemplate": "Információ célja: {value}"
+            },
+            {
+              "id": "empinfo_our_company",
+              "text": "Melyik cégünknél dolgozik az ügyfél?",
+              "type": "text",
+              "placeholder": "Cégünk neve",
+              "noteTemplate": "Cégünk: {value}"
+            },
+            {
+              "id": "empinfo_employee_data",
+              "text": "Munkavállaló adatai (név, szül. idő, anyja neve)",
+              "type": "text",
+              "placeholder": "Név, születési idő, anyja neve",
+              "noteTemplate": "Munkavállaló adatai: {value}"
+            },
+            {
+              "id": "empinfo_worker_type",
+              "text": "Munkavállaló típusa",
+              "type": "select",
+              "options": ["Normál", "MMK-s", "Nyugdíjas", "Diák"],
+              "noteTemplate": "Munkavállaló típusa: {value}"
+            }
+          ],
+          "answer": "⚠️ SENKINEK NEM ADUNK KI INFORMÁCIÓT MUNKAVÁLLALÓNKRÓL!\n\nA rendszerben tudom rögzíteni a megkeresését és továbbítom a központ felé. Nincs lehetőségem kapcsolni vagy elérhetőséget megadni.\n\nHa semmilyen információt nem ad meg: kérjük meg, hogy vegye fel hivatalosan a kapcsolatot cégünkkel az ugyfelszolgalat@ceg.hu címen, vagy postai úton.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "bank_inquiry",
+          "title": "Banki megkeresés",
+          "questions": [
+            {
+              "id": "bank_inq_caller",
+              "text": "Ki telefonál? Melyik banktól?",
+              "type": "text",
+              "placeholder": "Név - Bank",
+              "noteTemplate": "Telefonáló: {value}"
+            },
+            {
+              "id": "bank_inq_employee",
+              "text": "Dolgozó neve, születési ideje, anyja neve",
+              "type": "text",
+              "placeholder": "Név, szül. idő, anyja neve",
+              "noteTemplate": "Dolgozó adatai: {value}"
+            },
+            {
+              "id": "bank_inq_company",
+              "text": "Melyik cégünknél dolgozik?",
+              "type": "text",
+              "placeholder": "Cégünk neve",
+              "noteTemplate": "Cégünk: {value}"
+            },
+            {
+              "id": "bank_inq_reason",
+              "text": "Miért keresi őt?",
+              "type": "text",
+              "placeholder": "Keresés oka",
+              "noteTemplate": "Keresés oka: {value}"
+            }
+          ],
+          "answer": "Visszahívást ígérünk.\n\nHa semmilyen információt nem ad meg: kérjük meg, hogy vegye fel hivatalosan a kapcsolatot cégünkkel emailen vagy postai úton.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "media_inquiry",
+          "title": "Média megkeresés",
+          "questions": [
+            {
+              "id": "media_outlet",
+              "text": "Médium neve",
+              "type": "text",
+              "placeholder": "Pl. TV, újság, online portál",
+              "noteTemplate": "Médium: {value}"
+            },
+            {
+              "id": "media_caller",
+              "text": "Telefonáló neve",
+              "type": "text",
+              "placeholder": "Név",
+              "noteTemplate": "Telefonáló: {value}"
+            },
+            {
+              "id": "media_question",
+              "text": "Mi a kérdése, miben segíthetünk?",
+              "type": "text",
+              "placeholder": "Kérdés / téma",
+              "noteTemplate": "Kérdés: {value}"
+            },
+            {
+              "id": "media_phone",
+              "text": "Milyen számon érhető el?",
+              "type": "text",
+              "placeholder": "+36...",
+              "noteTemplate": "Elérhetőség: {value}"
+            },
+            {
+              "id": "media_email",
+              "text": "Email címe",
+              "type": "text",
+              "placeholder": "email@medium.hu",
+              "noteTemplate": "Email: {value}"
+            }
+          ],
+          "answer": "Riporter, újságíró, egyéb médium megkeresése esetén.\n\nHa nem adja meg az adatait: kérjük meg, hogy hivatalos formában vegye fel velünk a kapcsolatot levélben vagy emailen keresztül.",
+          "forward": "Közvetlen felettes"
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "name": "Dokumentumok",
+      "icon": "📄",
+      "forCallerTypes": ["employee", "former", "jobseeker"],
+      "issues": [
+        {
+          "id": "document_submission",
+          "title": "Dokumentumok leadási módjai",
+          "answer": "1️⃣ Az irodában\n2️⃣ Az iroda előtt kihelyezett postaládába: borítékba tegye bele, írja rá: név, cím, adószám, törzsszám, TAJ szám, melyik csarnokban dolgozik\n3️⃣ Postai úton: ajánlva adja fel, hogy nyomon lehessen követni\n4️⃣ Fogadóórán\n5️⃣ E-mailen keresztül",
+          "action": "Tájékoztatás"
+        },
+        {
+          "id": "entry_documents",
+          "title": "Belépéshez szükséges dokumentumok",
+          "answer": "• Adószám\n• TAJ szám\n• Bankszámlaszám\n• TB kiskönyv\n• Személyi igazolvány\n• Lakcím kártya\n• E-mail cím",
+          "action": "Tájékoztatás"
+        },
+        {
+          "id": "sick_paper_submission",
+          "title": "Táppénzes papírt adna le",
+          "answer": "Csak eredeti példány kerül feldolgozásra!\n\nLeadható: irodában, fogadóórán, postai úton ajánlva.",
+          "forward": "Projekt asszisztens"
+        },
+        {
+          "id": "bank_account_email",
+          "title": "Bankszámlaszám leadása emailben",
+          "answer": "Preferált: személyes leadás.\n\n━━━━ Emailes leadás módja ━━━━\n1. A nyilatkozatot a bankszámlaszámról fogadóórán vagy az irodában kapja (esetleg emailen)\n2. Szerződés fedlapját lefényképezve beküldi úgy, hogy a számlaszám és a saját adatai látszanak rajta\n3. VAGY készít saját kézzel egy nyilatkozatot (amit saját kezével alá is ír), hogy az adott számlára kéri a bérét, és ezt küldi el emailben",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "payslip_request",
+          "title": "Bérjegyzék igénylése",
+          "answer": "Fogadóórán vagy az irodánkban megtekintheti és ott kaphat hiteles bérjegyzéket.\n\nIgényelni kell! Nyilatkozatot kell kitölteni hozzá.\n\nHa nem adott le nyilatkozatot: fogadóórán vagy az irodában személyesen megtudja ezt tenni.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "settlement_papers_resend",
+          "title": "Leszámolási papír újra küldése",
+          "questions": [
+            {
+              "id": "resend_name",
+              "text": "Név",
+              "type": "text",
+              "placeholder": "Teljes név",
+              "noteTemplate": "Név: {value}"
+            },
+            {
+              "id": "resend_birth",
+              "text": "Születési idő",
+              "type": "date",
+              "noteTemplate": "Születési idő: {value}"
+            },
+            {
+              "id": "resend_id",
+              "text": "Adó- vagy TAJ-szám",
+              "type": "text",
+              "placeholder": "Adószám / TAJ szám",
+              "noteTemplate": "Azonosító: {value}"
+            },
+            {
+              "id": "resend_company",
+              "text": "Hol / melyik cégnél dolgozott?",
+              "type": "text",
+              "placeholder": "Cég neve / telephely",
+              "noteTemplate": "Dolgozott: {value}"
+            },
+            {
+              "id": "resend_from",
+              "text": "Mettől dolgozott?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony kezdete: {value}"
+            },
+            {
+              "id": "resend_to",
+              "text": "Meddig dolgozott?",
+              "type": "date",
+              "noteTemplate": "Munkaviszony vége: {value}"
+            },
+            {
+              "id": "resend_address",
+              "text": "Postázási cím egyeztetése",
+              "type": "text",
+              "placeholder": "Irányítószám, város, utca, házszám",
+              "noteTemplate": "Postázási cím: {value}"
+            }
+          ],
+          "answer": "Kérés: postázzuk ki újra.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "employer_certificate",
+          "title": "Munkáltatói igazolás",
+          "questions": [
+            {
+              "id": "doc_cert_purpose",
+              "text": "Milyen ügyhöz kéri?",
+              "type": "text",
+              "placeholder": "Pl. hitel, albérlet, stb.",
+              "noteTemplate": "Igazolás célja: {value}"
+            },
+            {
+              "id": "doc_cert_bank",
+              "text": "Melyik bank munkáltatói igazolása?",
+              "type": "text",
+              "placeholder": "Bank neve",
+              "noteTemplate": "Bank: {value}"
+            },
+            {
+              "id": "doc_cert_income",
+              "text": "Fel kell tüntetni jövedelmet?",
+              "type": "yesno",
+              "noteYes": "Jövedelem feltüntetése: Igen",
+              "noteNo": "Jövedelem feltüntetése: Nem szükséges"
+            },
+            {
+              "id": "doc_cert_months",
+              "text": "Hány havi jövedelem szükséges?",
+              "type": "select",
+              "showIf": "doc_cert_income=yes",
+              "options": ["Előző 1 hónap", "Előző 3 hónap", "Előző 6 hónap", "Előző 12 hónap"],
+              "noteTemplate": "Jövedelem időszak: {value}"
+            },
+            {
+              "id": "doc_cert_pickup",
+              "text": "Hogy szeretné átvenni?",
+              "type": "select",
+              "options": ["Irodában", "Fogadóórán", "Emailben", "Postán"],
+              "noteTemplate": "Átvétel módja: {value}"
+            },
+            {
+              "id": "doc_cert_contact",
+              "text": "E-mail vagy postacím egyeztetése",
+              "type": "text",
+              "placeholder": "Email cím vagy postacím",
+              "noteTemplate": "Kapcsolat: {value}"
+            }
+          ],
+          "answer": "A nyomtatványt a munkaügyes kollégák letöltik a bank honlapjáról, ill. személyesen is leadható az irodában vagy fogadóórán.\n\nHatáridők:\n• Jövedelemmel: 5. munkanapon 14:00 után vehető át vagy kerül elküldésre\n• Jövedelem nélkül: 1 munkanap\n\nEzt a munkaügy visszaigazolja.",
+          "forward": "Munkaügy"
+        },
+        {
+          "id": "medical_referral",
+          "title": "Beutaló kérése orvoshoz",
+          "answer": "A gyárban kifüggesztett üzemorvosi elérhetőségen kell időpontot kérni.\n\nBeutaló nélkül lehet menni! Minden hónap elején átküldjük az üzemorvoshoz a beutalókat.\n\n(Nem a mi üzemorvosunkhoz kell mennie)",
+          "forward": "Projekt asszisztens"
+        }
+      ]
+    }
+  ],
+
+  "quickScripts": {
+    "gdprConsent": {
+      "label": "GDPR hozzájárulás",
+      "text": "A beszélgetés folytatásához szükségem van az Ön hozzájárulására személyes adatainak kezeléséhez. Egyetért azzal, hogy a megadott adatait az ügyintézés céljából rögzítsük és feldolgozzuk?"
+    },
+    "gdprReject": {
+      "label": "GDPR elutasítás",
+      "text": "Köszönöm a megkeresését! Adatkezelési hozzájárulás nélkül sajnos nem tudjuk folytatni a beszélgetést. Amennyiben később meggondolja magát, kérjük hívjon vissza minket. Szép napot kívánok!"
+    },
+    "thirdParty": {
+      "label": "Harmadik fél",
+      "text": "Sajnálom, de harmadik fél részére nem adhatok felvilágosítást. Csak az érintett személlyel tudunk egyeztetni. Kérem, mondja el neki, hogy keressen minket közvetlenül."
+    },
+    "callback": {
+      "label": "Visszahívás",
+      "text": "Rögzítettem az ügyet és továbbítottam a kollégáknak. Amint van információ, visszakeressük Önt a megadott telefonszámon."
+    },
+    "closing": {
+      "label": "Elköszönés",
+      "text": "Köszönöm a megkeresését! Amennyiben további kérdése van, állunk rendelkezésére. Szép napot kívánok!"
+    }
+  }
+}
