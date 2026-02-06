@@ -26,9 +26,8 @@ A demo elerheto GitHub Pages-en:
 
 ## Hatter
 
-Korábbi call centeres tapasztalataim és az ott készített oktatóanyag alapján egy olyan demo projektet hoztam létre, amely a hívásfogadó munkát hatékonyan támogatja.
-A projekt célja a munkafolyamatok átláthatóbbá tétele és a mindennapi terhelés csökkentése: segíti a gyorsabb ügyintézést, mérsékli a hibalehetőségeket, valamint csökkenti a bizonytalanságot és a stresszt.
-A megoldást kezdetben szöveges formában dolgoztam ki, majd egy működő kerdesfa-alapu próbaverzióvá fejlesztettem tovább, amely valós környezetben is jól alkalmazható.
----
+Korábbi call centeres tapasztalataim és az ott készített iktatóanyagom alapján egy olyan demo projektet hoztam létre, amely a hívásfogadó munkát hatékonyan támogatja.
+A projekt cékla a munkafolyamatok átláthatóbbá tétele és a mindennapi terhelés csökkentése: segíti a gyorsabb ügyintézést, mérsékli a hibalehetőségeket, valamint csökkenti a bizonytalanságot és a stresszt.
+A megoldást kezdetben szöveges formában dolgoztam ki, majd egy működő kérdésfa-alapú próbaverzióvá fejlesztettem tovább, amely valós környezetben is jól alkalmazható.
 
-*AI-asszisztalt fejlesztessel keszult (Claude, Anthropic)*
+---
